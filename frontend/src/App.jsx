@@ -5,12 +5,14 @@ import AskTab from "./components/AskTab.jsx";
 import CompareTab from "./components/CompareTab.jsx";
 import StatsTab from "./components/StatsTab.jsx";
 import DocumentsTab from "./components/DocumentsTab.jsx";
+import QuestionsTab from "./components/QuestionsTab.jsx";
 
 const TABS = [
   { id: "ask", label: "💬 Hỏi đáp" },
   { id: "compare", label: "🔀 So sánh chiến lược" },
   { id: "stats", label: "📊 Thống kê" },
   { id: "docs", label: "📁 Tài liệu" },
+  { id: "questions", label: "❓ Câu hỏi" },
 ];
 
 function initialSettings(d) {
@@ -24,6 +26,8 @@ export default function App() {
   const [info, setInfo] = useState(null);
   const [error, setError] = useState("");
   const [settings, setSettings] = useState(null);
+  // Câu hỏi được chọn từ tab "Câu hỏi" để điền sẵn vào tab Hỏi đáp (n đổi mỗi lần bấm)
+  const [preset, setPreset] = useState({ text: "", n: 0 });
   // Tab hiện tại lưu trên URL (#ask, #docs...) để F5 không bị quay về tab đầu
   const [tab, setTabState] = useState(() => {
     const h = window.location.hash.slice(1);
@@ -128,11 +132,14 @@ export default function App() {
           ))}
         </nav>
         {/* Giữ tab Hỏi đáp / So sánh luôn mounted để không mất kết quả khi chuyển tab */}
-        <div hidden={tab !== "ask"}>{hasIndex ? <AskTab settings={settings} info={info} /> : needIndex}</div>
+        <div hidden={tab !== "ask"}>{hasIndex ? <AskTab settings={settings} info={info} onSettingsChange={setSettings} preset={preset} /> : needIndex}</div>
         <div hidden={tab !== "compare"}>{hasIndex ? <CompareTab settings={settings} info={info} /> : needIndex}</div>
         {tab === "stats" && (hasIndex ? <StatsTab /> : needIndex)}
         {/* Luôn mounted để vẫn theo dõi tiến độ dựng index khi người dùng chuyển sang tab khác */}
         <div hidden={tab !== "docs"}><DocumentsTab onIndexChanged={() => loadInfo().catch(() => {})} /></div>
+        {tab === "questions" && (
+          <QuestionsTab info={info} onAsk={(text) => { setPreset((p) => ({ text, n: p.n + 1 })); setTab("ask"); }} />
+        )}
       </main>
     </div>
   );

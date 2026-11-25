@@ -1,23 +1,75 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { api, searchParams } from "../api.js";
 import ChunkCard from "./ChunkCard.jsx";
 import { MODE_INFO, MODE_LABELS, STRATEGY_INFO } from "./Sidebar.jsx";
 
-// Dòng tóm tắt cấu hình đang dùng, để người dùng biết câu hỏi sẽ được xử lý thế nào
-function SettingsSummary({ settings, info }) {
-  const scope = settings.sources.length
-    ? info.sources.filter((s) => settings.sources.includes(s.file)).map((s) => s.short_ref).join(", ")
-    : `Tất cả tài liệu (${info.sources.length})`;
+const MODE_TECH = { hybrid: "BM25 + FAISS → RRF", bm25: "BM25", faiss: "FAISS" };
+
+function scopeText(settings, info) {
+  if (!settings.sources.length) return { value: "Tất cả tài liệu", sub: `${info.sources.length} bài` };
+  const picked = info.sources.filter((s) => settings.sources.includes(s.file));
+  return { value: `${picked.length} tài liệu`, sub: picked.map((s) => s.short_ref.split(",")[0]).join(", ") };
+}
+
+function llmState(settings, llm) {
+  if (!settings.useLlm) return { tone: "off", value: "Tắt", sub: "Chỉ hiển thị đoạn tìm được" };
+  if (!llm.ready) return { tone: "warn", value: "Chưa có key", sub: "Chỉ hiển thị đoạn tìm được" };
+  return { tone: "ok", value: "Bật", sub: llm.model };
+}
+
+function FlowItem({ n, label, value, sub, tone = "" }) {
   return (
-    <div className="summary">
-      <span className="muted small">Đang dùng:</span>
-      <span className="pill">{STRATEGY_INFO[settings.strategy]?.label ?? settings.strategy}</span>
-      <span className="pill">{MODE_INFO[settings.mode]?.label ?? settings.mode}</span>
-      <span className="pill">Top-{settings.topK}</span>
-      <span className="pill">{scope}</span>
-      <span className={settings.useLlm && info.llm.ready ? "pill ok" : "pill"}>
-        {settings.useLlm ? (info.llm.ready ? "Có LLM" : "LLM chưa có key") : "Không gọi LLM"}
+    <div className={`flow-item ${tone}`} title={sub ? `${value} · ${sub}` : value}>
+      <span className="flow-label">{n && <span className="flow-num">{n}</span>}{label}</span>
+      <b className="flow-value">{value}</b>
+      {sub && <span className="flow-sub">{sub}</span>}
+    </div>
+  );
+}
+
+// Tóm tắt cấu hình theo đúng thứ tự pipeline; số bước khớp với thanh bên trái
+function SettingsSummary({ settings, info }) {
+  const scope = scopeText(settings, info);
+  const llm = llmState(settings, info.llm);
+  const nChunks = info.n_chunks?.[settings.strategy];
+  const arrow = <span className="flow-arrow" aria-hidden="true">→</span>;
+  return (
+    <div className="flow">
+      <div className="flow-head">
+        <span>Câu hỏi sẽ được xử lý như sau</span>
+        <span className="muted small">Thay đổi ở thanh bên trái</span>
+      </div>
+      <div className="flow-row">
+        <FlowItem n={1} label="Chunking" value={STRATEGY_INFO[settings.strategy]?.label ?? settings.strategy}
+          sub={nChunks != null ? `${nChunks} đoạn` : ""} />
+        {arrow}
+        <FlowItem n={2} label="Tìm kiếm" value={MODE_INFO[settings.mode]?.label ?? settings.mode}
+          sub={MODE_TECH[settings.mode]} />
+        {arrow}
+        <FlowItem n={3} label="Top-K" value={`${settings.topK} đoạn`} sub="đưa vào context" />
+        {arrow}
+        <FlowItem n={4} label="Phạm vi" value={scope.value} sub={scope.sub} />
+        {arrow}
+        <FlowItem label="LLM" value={llm.value} sub={llm.sub} tone={llm.tone} />
+      </div>
+    </div>
+  );
+}
+
+// Công tắc bật/tắt LLM đặt ngay cạnh nút Hỏi để không phải tìm trong sidebar
+function LlmToggle({ checked, onToggle, llm }) {
+  const status = llm.ready ? `${llm.provider} / ${llm.model}` : "Chưa có API key - chỉ hiển thị đoạn tìm được";
+  return (
+    <div className="llm-toggle">
+      <label className="switch" title="Tắt để chỉ xem các đoạn tìm được">
+        <input type="checkbox" checked={checked} onChange={(e) => onToggle(e.target.checked)} />
+        <span className="slider" />
+      </label>
+      <span>Sinh câu trả lời bằng LLM</span>
+      <span className={llm.ready ? "llm-status ok" : "llm-status warn"} title={status}>
+        <span className="dot" />
+        <span className="llm-model">{status}</span>
       </span>
     </div>
   );
@@ -62,11 +114,19 @@ function SourcesTable({ sources }) {
   );
 }
 
-export default function AskTab({ settings, info }) {
+export default function AskTab({ settings, info, onSettingsChange, preset }) {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
+
+  // Điền sẵn câu hỏi được chọn ở tab "Câu hỏi"; người dùng tự bấm Hỏi (tránh tốn quota LLM ngoài ý muốn)
+  useEffect(() => {
+    if (!preset?.n) return;
+    setQuestion(preset.text);
+    setResult(null);
+    setError("");
+  }, [preset]);
 
   const submit = async () => {
     if (!question.trim()) {
@@ -95,10 +155,14 @@ export default function AskTab({ settings, info }) {
           onChange={(e) => setQuestion(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) submit(); }} />
       </label>
-      <button className="btn primary" onClick={submit} disabled={loading}>
-        {loading ? "Đang tìm kiếm và sinh câu trả lời..." : "Hỏi"}
-      </button>
-      <span className="muted small hint">Ctrl + Enter để gửi</span>
+      <div className="ask-bar">
+        <button className="btn primary" onClick={submit} disabled={loading}>
+          {loading ? (settings.useLlm ? "Đang tìm kiếm và sinh câu trả lời..." : "Đang tìm kiếm...") : "Hỏi"}
+        </button>
+        <span className="muted small">Ctrl + Enter để gửi</span>
+        <LlmToggle checked={settings.useLlm} llm={info.llm}
+          onToggle={(v) => onSettingsChange((s) => ({ ...s, useLlm: v }))} />
+      </div>
 
       {error && <div className="alert alert-error">{error}</div>}
 

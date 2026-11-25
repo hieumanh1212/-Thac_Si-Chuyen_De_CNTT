@@ -10,6 +10,7 @@ Các endpoint:
     POST /api/ask       hỏi đáp (truy xuất + LLM)
     POST /api/compare   so sánh kết quả truy xuất giữa các chiến lược chunking
     GET  /api/stats     thống kê index của từng chiến lược
+    GET  /api/questions bộ câu hỏi đánh giá + kết quả truy xuất từng câu (eval_latest.xlsx)
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.documents import IndexJob, create_router
+from api.questions import create_questions_router
 from api.schemas import (AskRequest, AskResponse, ChunkOut, CompareRequest, CompareResponse, InfoResponse,
                          SearchParams, SourceInfo, SourceOut, StatsResponse, StrategyResult, StrategyStats)
 from rag.config import load_config, setup_logging
@@ -124,6 +126,7 @@ def create_app(pipeline: RAGPipeline | None = None) -> FastAPI:
 
     job = IndexJob()
     app.include_router(create_router(pipe, lock, job))
+    app.include_router(create_questions_router(pipe))
 
     def check_strategy(strategy: str | None) -> str:
         available = pipe().available_strategies()

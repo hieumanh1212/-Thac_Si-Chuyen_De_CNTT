@@ -30,6 +30,7 @@ PDF ─► đọc từng trang ─► làm sạch ─► chunking ─┬─► B
 | `POST /api/ask` | Hỏi đáp: truy xuất + LLM, trả về câu trả lời có citation và Top-K đoạn |
 | `POST /api/compare` | Cùng câu hỏi, so sánh kết quả truy xuất giữa các chiến lược |
 | `GET /api/stats` | Thống kê index (số chunk, độ dài, phân bố độ dài...) |
+| `GET /api/questions` | Bộ câu hỏi đánh giá + kết quả truy xuất từng câu (đọc `eval_latest.xlsx`), dùng cho tab ❓ Câu hỏi |
 | `GET /api/documents` | Danh sách PDF, trạng thái đã/chưa index, có cần dựng lại index không |
 | `POST /api/documents` | Upload 1 PDF (multipart) kèm thông tin trích dẫn tùy chọn |
 | `PUT /api/documents/{file}/metadata` | Sửa thông tin trích dẫn (tiêu đề, tác giả, năm, short_ref...) |
@@ -133,6 +134,9 @@ vì gói Gemini miễn phí giới hạn **20 lần gọi/ngày/model**. Muốn 
 | `type` | `keyword` (khớp từ khóa) / `semantic` (diễn đạt lại) / `synthesis` (tổng hợp nhiều nguồn) |
 | `ground_truth` | Vị trí đáp án: `file.pdf:trang`, nhiều nguồn cách nhau bằng `;`. Ví dụ `a.pdf:3-4; b.pdf:7` |
 | `gt_section` | Mục chứa đáp án (để đối chiếu trong báo cáo) |
+| `answer_key` | Đáp án tham khảo soạn tay (dùng khi chấm câu trả lời LLM) |
+| `case` | Loại trường hợp theo kết quả đánh giá: `thanh_cong` / `khac_biet` (2 chiến lược cho kết quả khác nhau rõ rệt) / `mot_phan` / `that_bai` |
+| `case_note` | Phân tích ngắn vì sao câu hỏi thành công / thất bại (hiển thị ở tab ❓ Câu hỏi) |
 
 Số trang là **số trang trong file PDF** (trang trình xem PDF hiển thị), không phải số in trên giấy.
 Kết quả lưu ở `backend/eval/results/eval_<thời gian>.xlsx` (sheet `questions`, `per_query`, `summary`,

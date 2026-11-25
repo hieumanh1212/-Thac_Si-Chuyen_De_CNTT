@@ -133,20 +133,6 @@ export default function Sidebar({ info, settings, onChange }) {
         </div>
       </Step>
 
-      <Step n={5} title="Sinh câu trả lời bằng LLM"
-        aside={
-          <label className="switch" title="Tắt để chỉ xem các đoạn tìm được">
-            <input type="checkbox" checked={settings.useLlm} onChange={(e) => set("useLlm")(e.target.checked)} />
-            <span className="slider" />
-          </label>
-        }>
-        <p className={info.llm.ready ? "llm-status ok" : "llm-status warn"}>
-          <span className="dot" />
-          {info.llm.ready ? "Đã có API key" : "Chưa có API key - chỉ hiển thị đoạn tìm được"}
-        </p>
-        <p className="step-hint"><code>{info.llm.provider}</code> / <code>{info.llm.model}</code></p>
-      </Step>
-
       <details className="advanced">
         <summary>Tham số nâng cao <span className="muted small">(cho thí nghiệm)</span></summary>
         <SliderField label="BM25 Top-N" value={settings.bm25TopN} min={1} max={30} onChange={set("bm25TopN")}

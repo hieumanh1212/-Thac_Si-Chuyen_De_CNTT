@@ -38,6 +38,7 @@ export const api = {
   stats: () => request("/api/stats"),
   ask: (body) => send("POST", "/api/ask", body),
   compare: (body) => send("POST", "/api/compare", body),
+  questions: () => request("/api/questions"),
 
   // ---- quản lý tài liệu ----
   documents: () => request("/api/documents"),
