@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 10 - Kết quả</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .wrap { display: flex; gap: 24px; }
+  .left { width: 700px; display: flex; flex-direction: column; gap: 16px; }
+  .right { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-size: 17px; }
+  th { font-size: 14px; color: var(--muted); font-weight: 700; padding: 4px 8px; text-align: center; }
+  th:first-child, th:nth-child(2) { text-align: left; }
+  td { padding: 8px; text-align: center; }
+  td.s { text-align: left; font-weight: 700; }
+  td.m { text-align: left; color: #334155; }
+  td.v { border-radius: 6px; font-variant-numeric: tabular-nums; }
+  tr.best td { background: #eef2ff; }
+  tr.best td.v { box-shadow: inset 0 0 0 2px #4f46e5; font-weight: 800; }
+  tr.best td:first-child { border-radius: 10px 0 0 10px; } tr.best td:last-child { border-radius: 0 10px 10px 0; }
+  .sep td { border-top: 1.5px solid var(--line); }
+  .ins { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.4; padding: 8px 0; }
+  .ins .i { flex: none; font-size: 20px; }
+  .legend { display: flex; gap: 20px; font-size: 15px; color: #334155; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+</style></head>
+<body>
+<div class="wrap">
+  <div class="left">
+    <div class="card" style="padding:14px 18px 10px">
+      <h3>9 cấu hình · trung bình 15 câu <span class="muted" style="font-weight:400;font-size:15px">(đậm màu = tốt hơn)</span></h3>
+      <table id="tbl">
+        <thead><tr><th>Chiến lược</th><th>Chế độ</th><th>Precision@3</th><th>Recall@3</th><th>Hit@3</th><th>MRR</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card soft" style="padding:12px 18px">
+      <div class="ins"><span class="i">🏆</span><span><b>Semantic + Hybrid</b> có Recall@3 cao nhất (<b>0.689</b>) và Hit@3 = <b>0.8</b>, nên được chọn làm cấu hình mặc định.</span></div>
+      <div class="ins"><span class="i">🤔</span><span>Hybrid <b>không phải lúc nào cũng thắng</b>: Semantic + FAISS có MRR cao hơn (0.686 so với 0.644). BM25 yếu vì <b>câu hỏi tiếng Việt, tài liệu tiếng Anh</b>, nên khi gộp lại kéo hạng xuống.</span></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="card" style="padding:16px 20px 12px">
+      <h3>Recall@3 theo loại câu hỏi <span class="muted" style="font-weight:400;font-size:15px">· chế độ Hybrid</span></h3>
+      <svg id="bar" width="770" height="430"></svg>
+      <div class="legend"><span><i class="bg-fixed"></i>Fixed</span><span><i class="bg-recursive"></i>Recursive</span><span><i class="bg-semantic"></i>Semantic</span></div>
+    </div>
+    <div class="card soft" style="padding:12px 18px">
+      <div class="ins" style="padding:2px 0"><span class="i">📌</span><span>Câu <b>từ khóa</b>: cả 3 chiến lược đều tốt. Khác biệt nằm ở câu <b>diễn đạt lại</b> và câu <b>tổng hợp</b>, nơi Semantic giữ trọn ý nên vượt trội.</span></div>
+    </div>
+  </div>
+</div>
+<script>
+  const ROWS = [
+    ["fixed","BM25",.289,.456,.600,.419],["fixed","FAISS",.378,.556,.667,.530],["fixed","Hybrid",.378,.622,.733,.640],
+    ["recursive","BM25",.289,.433,.533,.391],["recursive","FAISS",.311,.589,.733,.439],["recursive","Hybrid",.333,.533,.600,.509],
+    ["semantic","BM25",.222,.422,.533,.460],["semantic","FAISS",.378,.656,.800,.686],["semantic","Hybrid",.378,.689,.800,.644],
+  ];
+  const NAME = { fixed: "Fixed", recursive: "Recursive", semantic: "Semantic" };
+  // tô nền tuần tự 1 màu (indigo) theo giá trị trong từng cột
+  const cols = [2,3,4,5].map((c) => ROWS.map((r) => r[c]));
+  const shade = (v, c) => { const a = cols[c], lo = Math.min(...a), hi = Math.max(...a); const t = (v - lo) / (hi - lo || 1);
+    return `rgba(79,70,229,${(0.06 + t * 0.32).toFixed(3)})`; };
+  const tb = document.querySelector("#tbl tbody");
+  ROWS.forEach((r, i) => {
+    const best = r[0] === "semantic" && r[1] === "Hybrid";
+    const cls = [best ? "best" : "", i % 3 === 0 && i ? "sep" : ""].join(" ");
+    tb.innerHTML += `<tr class="${cls}"><td class="s tag-${r[0]}">${i % 3 === 0 ? NAME[r[0]] : ""}</td><td class="m">${r[1]}</td>` +
+      [2,3,4,5].map((c, j) => `<td class="v" style="background:${shade(r[c], j)}">${r[c].toFixed(3)}</td>`).join("") + "</tr>";
+  });
+
+  // biểu đồ cột nhóm
+  const DATA = { "Từ khóa": [1.0, 1.0, 0.8], "Diễn đạt lại": [0.6, 0.4, 0.8], "Tổng hợp": [0.267, 0.2, 0.467] };
+  const COLORS = ["#d97706", "#0891b2", "#4f46e5"];
+  const svg = document.getElementById("bar"), W = 770, H = 430, L = 48, R = 10, T = 34, B = 44;
+  const y = (v) => T + (1 - v) * (H - T - B);
+  let h = "";
+  for (const v of [0, .25, .5, .75, 1]) {
+    h += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? "#eef2f7" : "#cbd5e1"}" stroke-width="${v ? 1 : 1.5}"/>`;
+    h += `<text x="${L - 10}" y="${y(v) + 5}" font-size="13" fill="#64748b" text-anchor="end">${v.toFixed(2)}</text>`;
+  }
+  const groups = Object.entries(DATA), gw = (W - L - R) / groups.length, bw = 58, gap = 4;
+  groups.forEach(([g, vals], gi) => {
+    const cx = L + gw * gi + gw / 2, x0 = cx - (bw * 3 + gap * 2) / 2;
+    vals.forEach((v, k) => {
+      const x = x0 + k * (bw + gap), top = y(v), base = y(0);
+      // đầu cột bo 4px, chân cột vuông
+      h += `<path d="M${x},${base} V${top + 4} Q${x},${top} ${x + 4},${top} H${x + bw - 4} Q${x + bw},${top} ${x + bw},${top + 4} V${base} Z" fill="${COLORS[k]}"/>`;
+      h += `<text x="${x + bw / 2}" y="${top - 8}" font-size="15" font-weight="${k === 2 ? 800 : 600}" fill="#0f172a" text-anchor="middle">${v.toFixed(2)}</text>`;
+    });
+    h += `<text x="${cx}" y="${H - B + 28}" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">${g}</text>`;
+  });
+  svg.innerHTML = h;
+</script>
+</body></html>

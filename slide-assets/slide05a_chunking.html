@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 5a - Chunking</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .cards { display: flex; gap: 20px; }
+  .sc { flex: 1; border-top: 8px solid; }
+  .sc h3 { display: flex; justify-content: space-between; align-items: baseline; }
+  .sc h3 .n { font-size: 34px; font-weight: 800; color: #0f172a; }
+  .sc h3 .n small { font-size: 15px; font-weight: 400; color: var(--muted); }
+  .sc .how { font-size: 17px; color: #334155; margin: 4px 0 10px; }
+  .sc .prm { font-family: Consolas, monospace; font-size: 14.5px; color: #475569; background: var(--soft); border-radius: 8px; padding: 6px 10px; }
+  body { display: flex; flex-direction: column; }
+  .viz { margin-top: 24px; padding: 18px 24px 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  #rows { margin-top: 34px; }
+  .viz-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .viz-head b { font-size: 18px; }
+  .track { position: relative; height: 70px; margin: 0 0 6px 150px; }
+  .lbl { position: absolute; left: -150px; top: 9px; font-weight: 700; font-size: 17px; width: 140px; }
+  .seg { position: absolute; top: 6px; height: 56px; border-radius: 4px; opacity: .9; }
+  .seg.alt { opacity: .55; }
+  .seg.lap { top: 6px; height: 56px; background: repeating-linear-gradient(45deg, rgba(255,255,255,.75) 0 4px, transparent 4px 9px); opacity: 1; }
+  .sect { position: absolute; top: -26px; bottom: -6px; border-left: 3px dashed #dc2626; }
+  .sect span { position: absolute; top: -6px; left: 8px; white-space: nowrap; font-size: 14px; font-weight: 700; color: #b91c1c; }
+  .axis { margin-left: 150px; position: relative; height: 22px; font-size: 13px; color: var(--muted); border-top: 1.5px solid #cbd5e1; }
+  .axis span { white-space: nowrap; position: absolute; top: 3px; transform: translateX(-50%); }
+  .notes { display: flex; gap: 16px; margin-top: 14px; }
+  .notes div { flex: 1; font-size: 17px; line-height: 1.4; padding: 10px 14px; border-radius: 10px; background: var(--soft); }
+</style></head>
+<body>
+  <div class="cards">
+    <div class="card sc" style="border-top-color:var(--fixed)">
+      <h3><span class="tag-fixed">Fixed-size</span><span class="n">369 <small>đoạn</small></span></h3>
+      <div class="how">Cắt đều theo số ký tự, chồng lấn một phần. Không quan tâm câu hay mục.</div>
+      <div class="prm">800 ký tự · overlap 100</div>
+    </div>
+    <div class="card sc" style="border-top-color:var(--recursive)">
+      <h3><span class="tag-recursive">Recursive</span><span class="n">435 <small>đoạn</small></span></h3>
+      <div class="how">Ưu tiên cắt ở đoạn văn → dòng → câu → từ. Không vắt qua 2 mục.</div>
+      <div class="prm">≤ 800 ký tự · overlap 100 · giữ ranh giới mục</div>
+    </div>
+    <div class="card sc" style="border-top-color:var(--semantic)">
+      <h3><span class="tag-semantic">Semantic</span><span class="n">340 <small>đoạn</small></span></h3>
+      <div class="how">Cắt ở chỗ nội dung “đổi chủ đề”, đo bằng embedding của các câu liền nhau.</div>
+      <div class="prm">phân vị 90 · 200–1200 ký tự · giữ mục</div>
+    </div>
+  </div>
+
+  <div class="card viz">
+    <div class="viz-head">
+      <b>Cùng một đoạn văn bị cắt thế nào? &nbsp;<span class="muted" style="font-weight:400">YOLOv7, trang 4–5 (chunk thật trong index)</span></b>
+      <span class="muted small">mỗi khối = 1 chunk · vạch chéo = phần chồng lấn</span>
+    </div>
+    <div id="rows"></div>
+    <div class="axis" id="axis"></div>
+    <div class="notes">
+      <div><b class="tag-fixed">Fixed:</b> đoạn #109 vắt qua 2 mục (4.1 → 4.2) và dừng giữa câu: “…improve the performance of the model <b>on</b>”.</div>
+      <div><b class="tag-recursive">Recursive:</b> bắt đầu đúng tiêu đề mục 4.2, dừng ở cuối câu, nhưng đoạn ngắn và vụn hơn.</div>
+      <div><b class="tag-semantic">Semantic:</b> đoạn dài hơn (~1000 ký tự), giữ trọn phần giải thích <i>lead head / auxiliary head</i>.</div>
+    </div>
+  </div>
+
+<script>
+  // [start, end] ký tự trong văn bản đã làm sạch của 2207.02696v1.pdf
+  const DATA = {
+    fixed: [[16802,17600],[17514,18309],[18213,19010],[18918,19715],[19627,20425],[20326,21125],[21027,21821],[21724,22521]],
+    recursive: [[17248,17820],[17822,18580],[18582,19253],[19254,20011],[20013,20470],[20472,21270],[21272,22035],[22036,22724]],
+    semantic: [[16657,17820],[17822,18797],[18798,19818],[19819,20987],[20988,22158],[22159,22350]],
+  };
+  const NAMES = { fixed: "Fixed", recursive: "Recursive", semantic: "Semantic" };
+  const LO = 17000, HI = 22300, W = 1302;
+  const x = (c) => (Math.min(Math.max(c, LO), HI) - LO) / (HI - LO) * W;
+  const rows = document.getElementById("rows");
+  for (const [s, segs] of Object.entries(DATA)) {
+    const t = document.createElement("div"); t.className = "track";
+    t.innerHTML = `<div class="lbl tag-${s}">${NAMES[s]}</div>`;
+    segs.forEach(([a, b], i) => {
+      if (b < LO || a > HI) return;
+      const d = document.createElement("div");
+      d.className = `seg bg-${s}${i % 2 ? " alt" : ""}`;
+      d.style.left = x(a) + 1 + "px"; d.style.width = Math.max(x(b) - x(a) - 2, 2) + "px";
+      t.appendChild(d);
+      const prev = segs[i - 1];
+      if (prev && prev[1] > a) {   // phần chồng lấn
+        const o = document.createElement("div"); o.className = "seg lap";
+        o.style.left = x(a) + "px"; o.style.width = (x(prev[1]) - x(a)) + "px"; t.appendChild(o);
+      }
+    });
+    if (s === "fixed") t.innerHTML += `<div class="sect" style="left:${x(17822)}px"><span>Mục 4.1 | Mục 4.2</span></div>`;
+    else t.innerHTML += `<div class="sect" style="left:${x(17822)}px"></div>`;
+    rows.appendChild(t);
+  }
+  const ax = document.getElementById("axis");
+  for (let c = 17000; c <= 22000; c += 1000) ax.innerHTML += `<span style="left:${x(c)}px">${c.toLocaleString("vi-VN")}</span>`;
+  ax.innerHTML += `<span style="left:${W}px;transform:translateX(-100%)">ký tự</span>`;
+</script>
+</body></html>

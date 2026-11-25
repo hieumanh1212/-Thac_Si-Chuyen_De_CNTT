@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 11 - Phân tích 3 trường hợp</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .cols { display: flex; gap: 22px; height: 100%; }
+  .case { flex: 1; border-radius: 20px; padding: 18px 22px; border: 2px solid; display: flex; flex-direction: column; gap: 12px; }
+  .good { background: #f0fdf4; border-color: #86efac; }
+  .diff { background: #eff6ff; border-color: #93c5fd; }
+  .fail { background: #fef2f2; border-color: #fca5a5; }
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  .badge { font-size: 16px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: #fff; }
+  .good .badge { color: #15803d; } .diff .badge { color: #1d4ed8; } .fail .badge { color: #b91c1c; }
+  .qid { font-size: 30px; font-weight: 800; color: #0f172a; }
+  .q { font-size: 18px; font-weight: 600; line-height: 1.4; min-height: 76px; }
+  .mx { background: #fff; border-radius: 12px; padding: 10px 12px; }
+  .mx .t { font-size: 13.5px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+  .mx table { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 15px; }
+  .mx th { font-size: 13px; color: var(--muted); font-weight: 700; }
+  .mx th.s { text-align: left; color: #0f172a; font-size: 14.5px; }
+  .mx td { text-align: center; border-radius: 6px; padding: 6px 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .r0 { background: #fee2e2; color: #991b1b; } .r5 { background: #fef3c7; color: #92400e; } .r1 { background: #dcfce7; color: #166534; }
+  .def { box-shadow: inset 0 0 0 3px #4f46e5; }
+  .na { background: #f1f5f9; color: #94a3b8; font-weight: 600 !important; font-size: 13px; }
+  .top { font-size: 16px; line-height: 1.55; color: #334155; }
+  .top b { color: #0f172a; }
+  .why { background: #fff; border-radius: 12px; padding: 12px 16px; font-size: 18px; line-height: 1.45; flex: 1; }
+  .why .wh { font-weight: 700; font-size: 14px; color: var(--muted); letter-spacing: .5px; margin-bottom: 4px; }
+</style></head>
+<body>
+<div class="cols">
+  <div class="case good">
+    <div class="head"><span class="qid">Q11</span><span class="badge">✅ Thành công</span></div>
+    <div class="q">“So sánh cách YOLOv10 và RT-DETR loại bỏ bước NMS.”</div>
+    <div class="mx"><div class="t">RECALL@3 · viền đậm = cấu hình mặc định</div>
+      <table><tr><th></th><th>BM25</th><th>FAISS</th><th>Hybrid</th></tr>
+        <tr><th class="s tag-fixed">Fixed</th><td class="r5">0.5</td><td class="r5">0.5</td><td class="r5">0.5</td></tr>
+        <tr><th class="s tag-recursive">Recursive</th><td class="r5">0.5</td><td class="r5">0.5</td><td class="r5">0.5</td></tr>
+        <tr><th class="s tag-semantic">Semantic</th><td class="r5">0.5</td><td class="r5">0.5</td><td class="r1 def">1.0</td></tr></table></div>
+    <div class="top"><b>Top-3:</b> YOLOv10 tr.1-2 ✓ · RT-DETR tr.13 · RT-DETR tr.1 ✓</div>
+    <div class="why"><div class="wh">VÌ SAO</div>Câu cần <b>2 nguồn</b>. BM25 tìm ra RT-DETR, FAISS tìm ra YOLOv10; chỉ khi gộp bằng RRF mới có <b>đủ cả hai</b>. Câu trả lời tách ý theo từng bài, có trích dẫn đúng trang.</div>
+  </div>
+
+  <div class="case diff">
+    <div class="head"><span class="qid">Q10</span><span class="badge">⚖️ Chiến lược khác biệt</span></div>
+    <div class="q">“Làm sao dùng một nhánh dự đoán phụ để hỗ trợ huấn luyện mà không tăng chi phí suy luận?”</div>
+    <div class="mx"><div class="t">RECALL@3 · đáp án: YOLOv7 trang 5 (§4.2)</div>
+      <table><tr><th></th><th>BM25</th><th>FAISS</th><th>Hybrid</th></tr>
+        <tr><th class="s tag-fixed">Fixed</th><td class="na">không có</td><td class="r0">0</td><td class="r0">0</td></tr>
+        <tr><th class="s tag-recursive">Recursive</th><td class="na">không có</td><td class="r0">0</td><td class="r0">0</td></tr>
+        <tr><th class="s tag-semantic">Semantic</th><td class="na">không có</td><td class="r1">1.0</td><td class="r1 def">1.0</td></tr></table></div>
+    <div class="top"><b>Fixed:</b> YOLOv10 tr.7, 10, 8 ✗<br><b>Semantic:</b> YOLOv7 tr.5 ✓ · YOLOv9 tr.5 · YOLOv9 tr.2</div>
+    <div class="why"><div class="wh">VÌ SAO</div>Câu hỏi <b>không chứa thuật ngữ</b> “auxiliary head”, nên BM25 không khớp được đoạn nào. Chunk Semantic giữ trọn đoạn giải thích <i>lead head / auxiliary head</i>, nên embedding khớp ý; Fixed và Recursive cắt vụn ý này.</div>
+  </div>
+
+  <div class="case fail">
+    <div class="head"><span class="qid">Q15</span><span class="badge">❌ Thất bại</span></div>
+    <div class="q">“Các tác giả RT-DETR và YOLOv10 thừa nhận những hạn chế gì trong nghiên cứu?”</div>
+    <div class="mx"><div class="t">RECALL@3 · đáp án: RT-DETR tr.8 · YOLOv10 tr.9, 21</div>
+      <table><tr><th></th><th>BM25</th><th>FAISS</th><th>Hybrid</th></tr>
+        <tr><th class="s tag-fixed">Fixed</th><td class="r0">0</td><td class="r0">0</td><td class="r0">0</td></tr>
+        <tr><th class="s tag-recursive">Recursive</th><td class="r0">0</td><td class="r5">0.5</td><td class="r0">0</td></tr>
+        <tr><th class="s tag-semantic">Semantic</th><td class="r0">0</td><td class="r0">0</td><td class="r0 def">0</td></tr></table></div>
+    <div class="top"><b>Top-3:</b> YOLOv10 tr.7 · tr.8 · tr.1-2 ✗ (toàn phần kết quả, ưu điểm)</div>
+    <div class="why"><div class="wh">VÌ SAO</div>Mục <i>Limitation</i> ngắn, nằm cuối bài hoặc phụ lục; phần giới thiệu, kết quả lại nhắc tên mô hình nhiều hơn nên lấn át. <b>Điểm tốt:</b> LLM trả lời “tài liệu không có thông tin…” thay vì bịa ra hạn chế.</div>
+  </div>
+</div>
+</body></html>

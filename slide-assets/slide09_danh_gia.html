@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 9 - Thiết kế đánh giá</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .wrap { display: flex; gap: 24px; }
+  .left { width: 760px; }
+  .right { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .types { display: flex; gap: 14px; }
+  .type { flex: 1; border-radius: 16px; padding: 14px 14px 10px; border: 2px solid var(--line); background: #fff; }
+  .type h4 { margin: 0; font-size: 19px; }
+  .type .d { font-size: 14px; color: var(--muted); margin: 2px 0 10px; min-height: 38px; }
+  .q { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.35; padding: 7px 0; border-top: 1px solid #f1f5f9; color: #334155; }
+  .q b { flex: none; font-size: 13.5px; color: #0f172a; width: 30px; }
+  .typ-k { border-top: 7px solid #0ea5e9; } .typ-s { border-top: 7px solid #8b5cf6; } .typ-y { border-top: 7px solid #f43f5e; }
+  .req { margin-top: 14px; display: flex; gap: 12px; }
+  .req div { flex: 1; background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 12px; padding: 8px 12px; font-size: 15px; color: #14532d; }
+  .gt { font-family: Consolas, monospace; font-size: 15px; background: #f8fafc; border: 2px solid #e2e8f0; color: #1e293b; border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
+  .gt .f { color: #b45309; font-weight: 700; } .gt .p { color: #15803d; font-weight: 700; }
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+  .metrics div { font-size: 15px; color: #334155; line-height: 1.35; }
+  .metrics b { color: #0f172a; font-size: 16px; }
+  .cfg { display: grid; grid-template-columns: 110px repeat(3, 1fr); gap: 6px; font-size: 15px; text-align: center; }
+  .cfg span { padding: 8px 4px; border-radius: 8px; background: var(--soft); }
+  .cfg .h { background: none; font-weight: 700; color: var(--muted); font-size: 14px; }
+  .cfg .s { background: none; font-weight: 700; text-align: left; }
+</style></head>
+<body>
+<div class="wrap">
+  <div class="left">
+    <div class="cap">15 câu hỏi · 3 loại × 5 câu</div>
+    <div class="types">
+      <div class="type typ-k"><h4>🔑 Khớp từ khóa</h4><div class="d">Dùng đúng thuật ngữ trong bài</div>
+        <div class="q"><b>Q01</b>E-ELAN trong YOLOv7 là gì?</div>
+        <div class="q"><b>Q02</b>PGI gồm những thành phần nào?</div>
+        <div class="q"><b>Q03</b>Vai trò của AIFI và CCFF (RT-DETR)?</div>
+        <div class="q"><b>Q04</b>Consistent matching metric (YOLOv10)?</div>
+        <div class="q"><b>Q05</b>DETR dùng Hungarian algorithm để làm gì?</div>
+      </div>
+      <div class="type typ-s"><h4>💭 Diễn đạt lại</h4><div class="d">Không dùng thuật ngữ gốc, hỏi bằng ý</div>
+        <div class="q"><b>Q06</b>Vì sao thông tin mất dần qua nhiều lớp mạng?</div>
+        <div class="q"><b>Q07</b>Chọn truy vấn khởi tạo tốt hơn cho decoder?</div>
+        <div class="q"><b>Q08</b>Detector Transformer đầu tiên kém với vật thể nào?</div>
+        <div class="q"><b>Q09</b>Hậu xử lý bỏ khung chồng lấn ảnh hưởng tốc độ?</div>
+        <div class="q"><b>Q10</b>Nhánh dự đoán phụ chỉ dùng khi huấn luyện?</div>
+      </div>
+      <div class="type typ-y"><h4>🧩 Tổng hợp</h4><div class="d">So sánh / tổng hợp từ 2–3 bài</div>
+        <div class="q"><b>Q11</b>YOLOv10 vs RT-DETR bỏ NMS thế nào?</div>
+        <div class="q"><b>Q12</b>AP trên COCO: YOLOv7, YOLOv9, RT-DETR</div>
+        <div class="q"><b>Q13</b>DETR vs RT-DETR: encoder &amp; tốc độ</div>
+        <div class="q"><b>Q14</b>YOLOv7 &amp; YOLOv9 phát triển ELAN ra sao?</div>
+        <div class="q"><b>Q15</b>Hạn chế tác giả RT-DETR, YOLOv10 thừa nhận?</div>
+      </div>
+    </div>
+    <div class="req">
+      <div>✔ <b>5 câu</b> cần từ 2 nguồn trở lên</div>
+      <div>✔ <b>4 câu</b> so sánh trực tiếp</div>
+      <div>✔ Có cả câu <b>dễ</b> lẫn câu <b>khó</b>, câu dự kiến thất bại</div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="card" style="padding:16px 20px">
+      <h3>📍 Ground truth theo <u>trang</u>, không theo chunk</h3>
+      <div class="gt"><span class="f">2405.14458v2.pdf</span>:<span class="p">1-4,8</span>; <span class="f">2304.08069v3.pdf</span>:<span class="p">1-4</span></div>
+      <p style="font-size:15.5px">Mỗi chiến lược cắt ranh giới khác nhau, nhưng trang thì cố định. Một bộ đáp án dùng chung cho cả 3 chiến lược, so sánh công bằng. Chunk được tính <b>đúng</b> nếu nằm trên trang trong đáp án.</p>
+    </div>
+    <div class="card" style="padding:16px 20px">
+      <h3>📏 Chỉ số (k = 3)</h3>
+      <div class="metrics">
+        <div><b>Precision@3</b><br>Tỉ lệ đoạn đúng trong Top-3</div>
+        <div><b>Recall@3</b><br>Tìm được bao nhiêu % trang cần tìm</div>
+        <div><b>Hit@3</b><br>Top-3 có ít nhất 1 đoạn đúng?</div>
+        <div><b>MRR</b><br>Đoạn đúng đầu tiên đứng hạng mấy</div>
+        <div><b>nDCG@3</b><br>Đúng mà xếp càng cao càng tốt</div>
+        <div><b>Thời gian · token</b><br>Độ trễ truy xuất, LLM; cỡ context</div>
+      </div>
+    </div>
+    <div class="card" style="padding:16px 20px">
+      <h3>🧪 9 cấu hình = 3 chiến lược × 3 chế độ</h3>
+      <div class="cfg">
+        <span class="h"></span><span class="h">BM25</span><span class="h">FAISS</span><span class="h">Hybrid</span>
+        <span class="s tag-fixed">Fixed</span><span>①</span><span>②</span><span>③</span>
+        <span class="s tag-recursive">Recursive</span><span>④</span><span>⑤</span><span>⑥</span>
+        <span class="s tag-semantic">Semantic</span><span>⑦</span><span>⑧</span><span>⑨</span>
+      </div>
+      <p class="muted small" style="margin-top:8px">15 câu × 9 cấu hình = 135 lượt truy xuất, chạy tự động bằng <span class="mono">run_eval</span> → <span class="mono">eval_latest.xlsx</span></p>
+    </div>
+  </div>
+</div>
+</body></html>

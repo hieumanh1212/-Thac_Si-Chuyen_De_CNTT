@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 8 - Giao diện</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { padding: 30px 40px; }
+  .grid { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr 1fr; gap: 14px 18px; height: 740px; }
+  .shot { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; border: 2px solid var(--line); box-shadow: 0 6px 18px rgba(15,23,42,.10); background: #fff; min-height: 0; }
+  .main { grid-row: 1 / span 3; }
+  .bar { flex: none; background: #eef2ff; color: #1e1b4b; border-bottom: 2px solid #c7d2fe; padding: 7px 14px; font-size: 16px; }
+  .bar b { font-size: 17px; margin-right: 6px; }
+  .bar span { color: #475569; font-size: 14.5px; }
+  .view { flex: 1; overflow: hidden; position: relative; min-height: 0; }
+  .view img { position: absolute; display: block; }
+</style></head>
+<body>
+  <div class="grid">
+    <div class="shot main">
+      <div class="bar"><b>💬 Hỏi đáp</b><span>cấu hình dạng luồng xử lý · câu trả lời kèm trích dẫn · bật/tắt LLM cạnh nút Hỏi</span></div>
+      <div class="view"><img src="screens/ui_ask.png" style="width:129%;left:-29%;top:-14px"></div>
+    </div>
+    <div class="shot">
+      <div class="bar"><b>🔀 So sánh chiến lược</b><span>cùng câu hỏi, 3 cách chunking</span></div>
+      <div class="view"><img src="screens/ui_compare.png" style="width:150%;left:-37%;top:-196px"></div>
+    </div>
+    <div class="shot">
+      <div class="bar"><b>📊 Thống kê</b><span>số đoạn, độ dài, thời gian dựng index</span></div>
+      <div class="view"><img src="screens/ui_stats.png" style="width:150%;left:-37%;top:-100px"></div>
+    </div>
+    <div class="shot">
+      <div class="bar"><b>❓ Câu hỏi</b><span>15 câu đánh giá, phân loại từng trường hợp</span></div>
+      <div class="view"><img src="screens/ui_questions.png" style="width:150%;left:-37%;top:-494px"></div>
+    </div>
+  </div>
+</body></html>

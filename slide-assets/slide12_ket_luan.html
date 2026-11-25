@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 12 - Kết luận</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { display: flex; flex-direction: column; }
+  .top { display: flex; gap: 22px; flex: 1; }
+  .panel { display: flex; flex-direction: column; justify-content: space-around; }
+  .panel { flex: 1; border-radius: 20px; padding: 18px 22px; }
+  .lim { background: #fff7ed; border: 2px solid #fdba74; }
+  .fut { background: #f0fdfa; border: 2px solid #5eead4; }
+  .panel h3 { font-size: 25px; margin-bottom: 10px; }
+  .lim h3 { color: #c2410c; } .fut h3 { color: #0f766e; }
+  .it { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-top: 1px solid rgba(0,0,0,.06); }
+  .it:first-of-type { border-top: 0; }
+  .it .i { flex: none; font-size: 26px; width: 30px; text-align: center; }
+  .it p { font-size: 19.5px; line-height: 1.4; }
+  .it p span { color: #475569; font-size: 16.5px; }
+  .concl { margin-top: 20px; background: linear-gradient(135deg, #eef2ff, #e0e7ff); border: 2px solid #a5b4fc; color: #1e1b4b; border-radius: 20px; padding: 20px 28px; display: flex; gap: 28px; align-items: center; }
+  .concl .k { font-size: 15px; letter-spacing: 2px; color: #4338ca; font-weight: 700; }
+  .concl .m { font-size: 25px; font-weight: 700; line-height: 1.35; }
+  .concl .m span { color: #4338ca; }
+  .stats { display: flex; gap: 14px; flex: none; }
+  .stats div { background: #fff; border: 2px solid #c7d2fe; border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 120px; }
+  .stats b { display: block; font-size: 30px; }
+  .stats span { font-size: 14px; color: #475569; }
+</style></head>
+<body>
+  <div class="top">
+    <div class="panel lim">
+      <h3>⚠️ Hạn chế</h3>
+      <div class="it"><div class="i">🌐</div><p><b>Lệch ngôn ngữ</b>: câu hỏi tiếng Việt, tài liệu tiếng Anh nên BM25 yếu<br><span>Q10: BM25 không trả về đoạn nào; Hybrid có lúc thua FAISS</span></p></div>
+      <div class="it"><div class="i">🔢</div><p><b>Bộ đánh giá nhỏ</b>: 15 câu, chênh lệch 1 câu = 0.067 điểm</p></div>
+      <div class="it"><div class="i">📄</div><p><b>Ground truth theo trang</b> còn dễ dãi<br><span>Đúng trang chưa chắc đúng đoạn chứa câu trả lời</span></p></div>
+      <div class="it"><div class="i">🎯</div><p><b>Top-3 chưa đủ</b> cho câu cần 3 nguồn trở lên (Q12, Q15)</p></div>
+      <div class="it"><div class="i">✍️</div><p><b>Chưa chấm tự động</b> chất lượng câu trả lời LLM</p></div>
+    </div>
+    <div class="panel fut">
+      <h3>🚀 Hướng phát triển</h3>
+      <div class="it"><div class="i">🔁</div><p><b>Dịch / mở rộng câu hỏi</b> sang tiếng Anh trước khi đưa vào BM25</p></div>
+      <div class="it"><div class="i">🥇</div><p><b>Reranker</b> (cross-encoder) xếp lại Top-K sau bước RRF</p></div>
+      <div class="it"><div class="i">🎚️</div><p><b>Top-K thích ứng</b> theo loại câu hỏi: câu tổng hợp lấy nhiều đoạn hơn</p></div>
+      <div class="it"><div class="i">🧾</div><p><b>Đánh giá tự động</b> kiểu RAGAS: faithfulness, answer relevancy</p></div>
+      <div class="it"><div class="i">📚</div><p><b>Mở rộng</b> bộ tài liệu và bộ câu hỏi, ground truth theo đoạn</p></div>
+    </div>
+  </div>
+  <div class="concl">
+    <div style="flex:1">
+      <div class="k">KẾT LUẬN</div>
+      <div class="m">Chọn <b>Semantic chunking + Hybrid retrieval</b> làm mặc định<br><span>dựa trên số liệu đánh giá, không dựa trên cảm nhận.</span></div>
+    </div>
+    <div class="stats">
+      <div><b>0.689</b><span>Recall@3</span></div>
+      <div><b>0.80</b><span>Hit@3</span></div>
+      <div><b>~0.1 s</b><span>truy xuất / câu</span></div>
+    </div>
+  </div>
+</body></html>

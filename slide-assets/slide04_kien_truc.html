@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 4 - Kiến trúc</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { display: flex; flex-direction: column; }
+  .lane { border-radius: 20px; padding: 18px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+  .lane .flow { flex: 1; }
+  .lane.prep { background: #f0fdfa; border: 2px solid #99f6e4; }
+  .lane.ask { background: #eef2ff; border: 2px solid #c7d2fe; margin-top: 22px; }
+  .lane-title { font-size: 21px; font-weight: 800; margin-bottom: 14px; display: flex; gap: 12px; align-items: baseline; }
+  .lane.prep .lane-title { color: #0f766e; } .lane.ask .lane-title { color: #4338ca; }
+  .lane-title span { font-weight: 400; font-size: 16px; color: var(--muted); }
+  .flow { display: flex; align-items: stretch; gap: 10px; }
+  .box { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; flex: 1; min-width: 0; }
+  .box b { display: block; font-size: 20px; margin-bottom: 4px; }
+  .box .t { font-size: 16.5px; color: #475569; line-height: 1.4; }
+  .box .tech { margin-top: 8px; font-size: 13px; font-weight: 600; color: #6d28d9; background: #f5f3ff; border-radius: 6px; padding: 2px 8px; display: inline-block; }
+  .ar { align-self: center; color: #94a3b8; font-size: 26px; font-weight: 800; }
+  .stack { display: flex; flex-direction: column; gap: 10px; flex: 1.1; }
+  .stack .box { flex: none; }
+  .store { border-color: #5eead4; }
+  .llm { border-color: #a5b4fc; background: #fff; }
+  .stackbar { margin-top: 22px; display: flex; gap: 10px; align-items: center; }
+  .stackbar .k { font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: 1px; margin-right: 6px; }
+  .stackbar span.p { background: var(--soft); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 15.5px; }
+</style></head>
+<body>
+  <div class="lane prep">
+    <div class="lane-title">① GIAI ĐOẠN CHUẨN BỊ <span>chạy 1 lần khi tải tài liệu lên (dựng index)</span></div>
+    <div class="flow">
+      <div class="box"><b>📄 PDF</b><div class="t">5 bài báo, 94 trang<br>+ metadata (tác giả, năm, DOI)</div></div>
+      <div class="ar">→</div>
+      <div class="box"><b>🧹 Đọc &amp; làm sạch</b><div class="t">Đọc từng trang, bỏ header/footer, nối từ ngắt dòng, cắt References, nhận diện mục</div><span class="tech">PyMuPDF</span></div>
+      <div class="ar">→</div>
+      <div class="box"><b>✂️ Chunking</b><div class="t">3 chiến lược:<br>Fixed · Recursive · Semantic</div><span class="tech">369 / 435 / 340 đoạn</span></div>
+      <div class="ar">→</div>
+      <div class="stack">
+        <div class="box store"><b>🔤 Chỉ mục BM25</b><div class="t">Tách từ, bỏ stopword · k1 = 1.5, b = 0.75</div></div>
+        <div class="box store"><b>🧭 Chỉ mục FAISS</b><div class="t">Vector 768 chiều, cosine</div><span class="tech">multilingual-e5-base</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lane ask">
+    <div class="lane-title">② GIAI ĐOẠN TRẢ LỜI <span>mỗi lần người dùng đặt câu hỏi</span></div>
+    <div class="flow">
+      <div class="box"><b>❓ Câu hỏi</b><div class="t">Tiếng Việt, có thể giới hạn phạm vi tài liệu</div></div>
+      <div class="ar">→</div>
+      <div class="box"><b>🔎 Tìm song song</b><div class="t">BM25 lấy Top-8<br>FAISS lấy Top-8</div></div>
+      <div class="ar">→</div>
+      <div class="box"><b>🔀 Gộp bằng RRF</b><div class="t">Σ 1/(60 + hạng)<br>→ chọn Top-5 đoạn</div></div>
+      <div class="ar">→</div>
+      <div class="box llm"><b>🤖 LLM sinh câu trả lời</b><div class="t">Chỉ dựa trên 5 đoạn, ghi nguồn dạng [1], [2]…</div><span class="tech">Gemini 3 Flash</span></div>
+      <div class="ar">→</div>
+      <div class="box"><b>📑 Gắn trích dẫn</b><div class="t">Code đổi [n] thành “tên bài, mục, trang”</div></div>
+    </div>
+  </div>
+
+  <div class="stackbar">
+    <span class="k">CÔNG NGHỆ</span>
+    <span class="p">⚛️ React + Vite (giao diện)</span>
+    <span class="p">⚡ FastAPI (backend)</span>
+    <span class="p">📄 PyMuPDF</span>
+    <span class="p">🧭 FAISS</span>
+    <span class="p">🔤 BM25</span>
+    <span class="p">🤗 multilingual-e5-base</span>
+    <span class="p">🤖 Gemini API</span>
+  </div>
+</body></html>

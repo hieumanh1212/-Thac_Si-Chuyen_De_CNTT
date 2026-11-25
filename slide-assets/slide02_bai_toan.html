@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 2 - Bài toán</title>
+<style>html,body{margin:0;background:#fff}svg{display:block}</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800"
+     font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <g id="pdf">
+      <path d="M0,0 h62 l22,22 v86 h-84 z" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+      <path d="M62,0 v22 h22" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="0" y="34" width="44" height="20" rx="3" fill="#dc2626"/>
+      <text x="22" y="49" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">PDF</text>
+      <rect x="12" y="66" width="58" height="5" rx="2" fill="#e2e8f0"/>
+      <rect x="12" y="78" width="48" height="5" rx="2" fill="#e2e8f0"/>
+      <rect x="12" y="90" width="54" height="5" rx="2" fill="#e2e8f0"/>
+    </g>
+  </defs>
+
+  <!-- ===== Cột 1: Đầu vào ===== -->
+  <text x="60" y="58" font-size="22" font-weight="700" fill="#64748b" letter-spacing="2">ĐẦU VÀO</text>
+
+  <!-- Câu hỏi -->
+  <g filter="url(#sh)">
+    <rect x="60" y="82" width="440" height="128" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <path d="M110,210 l0,26 l26,-26 z" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="111" y="206" width="24" height="6" fill="#eff6ff"/>
+  </g>
+  <text x="84" y="118" font-size="18" font-weight="700" fill="#1d4ed8">❓ Câu hỏi của người nghiên cứu</text>
+  <text x="84" y="154" font-size="21" fill="#0f172a">“So sánh cách YOLOv10 và RT-DETR</text>
+  <text x="84" y="184" font-size="21" fill="#0f172a">loại bỏ bước NMS.”</text>
+
+  <!-- 5 bài báo -->
+  <rect x="60" y="262" width="440" height="430" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="84" y="300" font-size="18" font-weight="700" fill="#334155">📚 Kho tài liệu: 5 bài báo arXiv</text>
+
+  <g transform="translate(96,326)"><use href="#pdf"/></g>
+  <text x="138" y="462" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">DETR</text>
+  <text x="138" y="482" font-size="14" fill="#64748b" text-anchor="middle">2020</text>
+
+  <g transform="translate(236,326)"><use href="#pdf"/></g>
+  <text x="278" y="462" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">YOLOv7</text>
+  <text x="278" y="482" font-size="14" fill="#64748b" text-anchor="middle">2022</text>
+
+  <g transform="translate(376,326)"><use href="#pdf"/></g>
+  <text x="418" y="462" font-size="16" font-weight="700" fill="#2563eb" text-anchor="middle">RT-DETR</text>
+  <text x="418" y="482" font-size="14" fill="#64748b" text-anchor="middle">2023</text>
+
+  <g transform="translate(166,508)"><use href="#pdf"/></g>
+  <text x="208" y="644" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">YOLOv9</text>
+  <text x="208" y="664" font-size="14" fill="#64748b" text-anchor="middle">2024</text>
+
+  <g transform="translate(306,508)"><use href="#pdf"/></g>
+  <text x="348" y="644" font-size="16" font-weight="700" fill="#2563eb" text-anchor="middle">YOLOv10</text>
+  <text x="348" y="664" font-size="14" fill="#64748b" text-anchor="middle">2024</text>
+
+  <text x="280" y="728" font-size="17" fill="#475569" text-anchor="middle">Tổng cộng 94 trang · tiếng Anh · object detection</text>
+
+  <!-- Mũi tên vào -->
+  <path d="M512,300 C560,300 560,400 600,400" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arr)"/>
+  <path d="M512,480 C560,480 560,400 600,400" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- ===== Cột 2: Trợ lý ===== -->
+  <text x="610" y="58" font-size="22" font-weight="700" fill="#64748b" letter-spacing="2">HỆ THỐNG</text>
+  <g filter="url(#sh)">
+    <rect x="610" y="190" width="360" height="420" rx="22" fill="#4f46e5"/>
+  </g>
+  <text x="790" y="250" font-size="40" text-anchor="middle">🤖</text>
+  <text x="790" y="292" font-size="25" font-weight="700" fill="#fff" text-anchor="middle">Trợ lý nghiên cứu</text>
+  <text x="790" y="322" font-size="19" fill="#c7d2fe" text-anchor="middle">Hybrid RAG</text>
+
+  <rect x="640" y="350" width="300" height="64" rx="12" fill="#ffffff" fill-opacity="0.14"/>
+  <text x="662" y="378" font-size="17" font-weight="700" fill="#fff">① Tìm đoạn liên quan</text>
+  <text x="662" y="401" font-size="15" fill="#c7d2fe">trên cả 5 bài (BM25 + FAISS)</text>
+
+  <rect x="640" y="424" width="300" height="64" rx="12" fill="#ffffff" fill-opacity="0.14"/>
+  <text x="662" y="452" font-size="17" font-weight="700" fill="#fff">② Chọn đoạn tốt nhất</text>
+  <text x="662" y="475" font-size="15" fill="#c7d2fe">ghép xếp hạng bằng RRF</text>
+
+  <rect x="640" y="498" width="300" height="64" rx="12" fill="#ffffff" fill-opacity="0.14"/>
+  <text x="662" y="526" font-size="17" font-weight="700" fill="#fff">③ LLM viết câu trả lời</text>
+  <text x="662" y="549" font-size="15" fill="#c7d2fe">chỉ dựa trên các đoạn đó</text>
+
+  <!-- Mũi tên ra -->
+  <path d="M982,400 L1040,400" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- ===== Cột 3: Câu trả lời ===== -->
+  <text x="1052" y="58" font-size="22" font-weight="700" fill="#64748b" letter-spacing="2">ĐẦU RA</text>
+  <g filter="url(#sh)">
+    <rect x="1052" y="82" width="490" height="646" rx="18" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
+  </g>
+  <text x="1078" y="122" font-size="18" font-weight="700" fill="#15803d">💬 Câu trả lời có trích dẫn nguồn</text>
+  <line x1="1078" y1="140" x2="1516" y2="140" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Ý 1 -->
+  <rect x="1078" y="160" width="6" height="150" rx="3" fill="#2563eb"/>
+  <text x="1098" y="184" font-size="18" font-weight="700" fill="#0f172a">RT-DETR</text>
+  <text x="1098" y="213" font-size="17" fill="#334155">Khớp một–một (bipartite matching)</text>
+  <text x="1098" y="238" font-size="17" fill="#334155">nên không cần NMS, chỉ lọc hộp</text>
+  <text x="1098" y="263" font-size="17" fill="#334155">theo ngưỡng điểm.</text>
+  <rect x="1098" y="276" width="262" height="30" rx="15" fill="#dbeafe"/>
+  <text x="1229" y="297" font-size="15" font-weight="600" fill="#1d4ed8" text-anchor="middle">📄 RT-DETR, 2023 · trang 13</text>
+
+  <!-- Ý 2 -->
+  <rect x="1078" y="336" width="6" height="150" rx="3" fill="#7c3aed"/>
+  <text x="1098" y="360" font-size="18" font-weight="700" fill="#0f172a">YOLOv10</text>
+  <text x="1098" y="389" font-size="17" fill="#334155">Bộ dò end-to-end không NMS;</text>
+  <text x="1098" y="414" font-size="17" fill="#334155">YOLOv10-S nhanh hơn RT-DETR-R18</text>
+  <text x="1098" y="439" font-size="17" fill="#334155">khoảng 1,8 lần.</text>
+  <rect x="1098" y="452" width="262" height="30" rx="15" fill="#ede9fe"/>
+  <text x="1229" y="473" font-size="15" font-weight="600" fill="#6d28d9" text-anchor="middle">📄 YOLOv10, 2024 · trang 1-2</text>
+
+  <!-- Thiếu thông tin -->
+  <rect x="1078" y="512" width="438" height="84" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="1098" y="544" font-size="16" font-weight="700" fill="#b45309">⚠ Thiếu thông tin thì nói rõ là thiếu</text>
+  <text x="1098" y="572" font-size="15" fill="#92400e">không tự bịa nội dung ngoài tài liệu</text>
+
+  <!-- Bảng nguồn -->
+  <text x="1078" y="634" font-size="16" font-weight="700" fill="#334155">Tài liệu đã sử dụng</text>
+  <text x="1078" y="664" font-size="15" fill="#475569">• Zhao et al., 2023 – RT-DETR · trang 1, 2, 13</text>
+  <text x="1078" y="692" font-size="15" fill="#475569">• Wang et al., 2024 – YOLOv10 · trang 1-2, 8</text>
+</svg>
+</body></html>

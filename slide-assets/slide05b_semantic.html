@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 5b - Semantic chunking</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .wrap { display: flex; gap: 26px; height: 100%; }
+  .chart { flex: 1.55; padding: 20px 22px 14px; display: flex; flex-direction: column; }
+  .side { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--semantic); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  .step p { font-size: 17px; }
+  .formula { font-family: Consolas, monospace; font-size: 16px; background: #eef2ff; color: #3730a3; border-radius: 8px; padding: 2px 8px; }
+  .legend { display: flex; gap: 22px; font-size: 15px; color: #475569; margin-top: 4px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+</style></head>
+<body>
+<div class="wrap">
+  <div class="card chart">
+    <h3>Khoảng cách ngữ nghĩa giữa 2 câu liền nhau <span class="muted" style="font-weight:400;font-size:17px">· YOLOv7, phần Abstract → Introduction (số thật)</span></h3>
+    <svg id="svg" width="880" height="560"></svg>
+    <div class="legend">
+      <span><i style="background:#c7d2fe"></i>dưới ngưỡng: cùng chủ đề, gộp chung</span>
+      <span><i style="background:var(--semantic)"></i>vượt ngưỡng: điểm cắt ✂</span>
+    </div>
+  </div>
+  <div class="side">
+    <div class="cap" style="margin:0">Thuật toán</div>
+    <div class="card col" style="gap:16px">
+      <div class="step"><div class="n">1</div><p>Tách văn bản thành câu; ghép mỗi câu với 1 câu trước và 1 câu sau (<b>buffer = 1</b>) để bớt nhiễu.</p></div>
+      <div class="step"><div class="n">2</div><p>Embedding từng cụm câu, tính <span class="formula">d = 1 − cos(eᵢ, eᵢ₊₁)</span></p></div>
+      <div class="step"><div class="n">3</div><p>Ngưỡng = <b>phân vị 90</b> của mọi d trong cả bài<br><span class="muted">YOLOv7: ngưỡng = <b>0.106</b>, nên chỉ 10% vị trí đổi chủ đề mạnh nhất thành điểm cắt.</span></p></div>
+      <div class="step"><div class="n">4</div><p>Ràng buộc độ dài: nhóm &lt; <b>200</b> ký tự thì gộp tiếp, vượt <b>1200</b> ký tự thì cắt sớm.</p></div>
+    </div>
+    <div class="card soft">
+      <p style="font-size:16.5px"><b>Vì sao là phân vị 90?</b> Ngưỡng tương đối tự thích nghi theo từng bài: bài viết đều thì ngưỡng thấp, bài nhảy chủ đề nhiều thì ngưỡng cao. Không phải chọn một con số cố định cho mọi tài liệu.</p>
+    </div>
+  </div>
+</div>
+<script>
+  // d[i] = khoảng cách giữa câu i và i+1 (rag.chunking.semantic, model multilingual-e5-base)
+  const S = ["YOLOv7 vượt mọi detector…", "YOLOv7-E6: 56 FPS, 55.9% AP…", "Huấn luyện chỉ trên MS COCO…",
+    "Mã nguồn tại GitHub", "“1.”", "“Introduction”", "Real-time detection quan trọng…",
+    "Ví dụ: tracking, xe tự lái…", "Ví dụ: Apple neural engine…", "Thiết bị edge tăng tốc…",
+    "Detector đề xuất hướng tới…", "Những năm gần đây…", "For example, the devel-"];
+  const D = [0.0208, 0.0261, 0.1114, 0.1176, 0.2564, 0.0542, 0.068, 0.0239, 0.0368, 0.0658, 0.056, 0.0692];
+  const THR = 0.106, YMAX = 0.28;
+  const svg = document.getElementById("svg"), W = 880, H = 560;
+  const L = 250, R = 70, T = 18, B = 34;
+  const rowH = (H - T - B) / S.length;
+  const xs = (v) => L + v / YMAX * (W - L - R);
+  let h = "";
+  // grid
+  for (const v of [0, 0.05, 0.1, 0.15, 0.2, 0.25]) {
+    h += `<line x1="${xs(v)}" y1="${T}" x2="${xs(v)}" y2="${H - B}" stroke="#eef2f7" stroke-width="1"/>`;
+    h += `<text x="${xs(v)}" y="${H - B + 22}" font-size="13" fill="#64748b" text-anchor="middle">${v.toFixed(2)}</text>`;
+  }
+  // câu (nhãn hàng)
+  S.forEach((s, i) => {
+    const y = T + i * rowH + rowH / 2;
+    h += `<text x="${L - 14}" y="${y + 5}" font-size="14.5" fill="#334155" text-anchor="end">${i + 1}. ${s}</text>`;
+  });
+  // thanh: nằm giữa 2 câu
+  D.forEach((d, i) => {
+    const y = T + (i + 1) * rowH - 8;
+    const cut = d > THR;
+    h += `<rect x="${L}" y="${y}" width="${Math.max(xs(d) - L, 3)}" height="16" rx="4" fill="${cut ? "#4f46e5" : "#c7d2fe"}"/>`;
+    h += `<text x="${xs(d) + 8}" y="${y + 13}" font-size="13" fill="#475569">${d.toFixed(3)}${cut ? "  ✂" : ""}</text>`;
+    if (cut) h += `<line x1="40" y1="${y + 8}" x2="${L - 4}" y2="${y + 8}" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  });
+  // ngưỡng
+  h += `<line x1="${xs(THR)}" y1="${T - 6}" x2="${xs(THR)}" y2="${H - B}" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+  h += `<text x="${xs(THR) + 6}" y="${T + 6}" font-size="14" font-weight="700" fill="#b91c1c">ngưỡng p90 = 0.106</text>`;
+  h += `<line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#cbd5e1" stroke-width="1.5"/>`;
+  svg.innerHTML = h;
+</script>
+</body></html>

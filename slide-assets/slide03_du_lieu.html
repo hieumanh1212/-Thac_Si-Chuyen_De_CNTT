@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 3 - Dữ liệu và metadata</title>
+<style>html,body{margin:0;background:#fff}svg{display:block}</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800"
+     font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- ================= TRÁI: 5 bài báo ================= -->
+  <text x="46" y="58" font-size="22" font-weight="700" fill="#64748b" letter-spacing="2">KHO TÀI LIỆU</text>
+  <!-- chú thích 2 hướng -->
+  <rect x="470" y="40" width="16" height="16" rx="4" fill="#2563eb"/>
+  <text x="494" y="54" font-size="16" fill="#334155">Transformer (DETR)</text>
+  <rect x="660" y="40" width="16" height="16" rx="4" fill="#ea580c"/>
+  <text x="684" y="54" font-size="16" fill="#334155">CNN (YOLO)</text>
+
+  <!-- trục thời gian -->
+  <line x1="119" y1="110" x2="751" y2="110" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="119" cy="110" r="9" fill="#2563eb"/>
+  <circle cx="277" cy="110" r="9" fill="#ea580c"/>
+  <circle cx="435" cy="110" r="9" fill="#2563eb"/>
+  <circle cx="593" cy="110" r="9" fill="#ea580c"/>
+  <circle cx="751" cy="110" r="9" fill="#ea580c"/>
+  <text x="119" y="92" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">2020</text>
+  <text x="277" y="92" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">2022</text>
+  <text x="435" y="92" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">2023</text>
+  <text x="593" y="92" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">2024</text>
+  <text x="751" y="92" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">2024</text>
+
+  <!-- Thẻ bài báo: rộng 146, cách 12 -->
+  <g filter="url(#sh)">
+    <rect x="46"  y="134" width="146" height="300" rx="14" fill="#fff" stroke="#bfdbfe" stroke-width="2"/>
+    <rect x="204" y="134" width="146" height="300" rx="14" fill="#fff" stroke="#fed7aa" stroke-width="2"/>
+    <rect x="362" y="134" width="146" height="300" rx="14" fill="#fff" stroke="#bfdbfe" stroke-width="2"/>
+    <rect x="520" y="134" width="146" height="300" rx="14" fill="#fff" stroke="#fed7aa" stroke-width="2"/>
+    <rect x="678" y="134" width="146" height="300" rx="14" fill="#fff" stroke="#fed7aa" stroke-width="2"/>
+  </g>
+  <rect x="46"  y="134" width="146" height="10" rx="5" fill="#2563eb"/>
+  <rect x="204" y="134" width="146" height="10" rx="5" fill="#ea580c"/>
+  <rect x="362" y="134" width="146" height="10" rx="5" fill="#2563eb"/>
+  <rect x="520" y="134" width="146" height="10" rx="5" fill="#ea580c"/>
+  <rect x="678" y="134" width="146" height="10" rx="5" fill="#ea580c"/>
+
+  <!-- DETR -->
+  <text x="119" y="184" font-size="22" font-weight="800" fill="#1d4ed8" text-anchor="middle">DETR</text>
+  <text x="119" y="208" font-size="14" fill="#64748b" text-anchor="middle">Carion et al.</text>
+  <text x="119" y="252" font-size="15" fill="#334155" text-anchor="middle">Transformer +</text>
+  <text x="119" y="273" font-size="15" fill="#334155" text-anchor="middle">khớp Hungarian,</text>
+  <text x="119" y="294" font-size="15" fill="#334155" text-anchor="middle">không cần NMS</text>
+  <line x1="66" y1="332" x2="172" y2="332" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="119" y="364" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">ECCV 2020</text>
+  <text x="119" y="408" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">26 <tspan font-size="15" font-weight="400" fill="#64748b">trang</tspan></text>
+
+  <!-- YOLOv7 -->
+  <text x="277" y="184" font-size="22" font-weight="800" fill="#c2410c" text-anchor="middle">YOLOv7</text>
+  <text x="277" y="208" font-size="14" fill="#64748b" text-anchor="middle">C.-Y. Wang et al.</text>
+  <text x="277" y="252" font-size="15" fill="#334155" text-anchor="middle">“Bag-of-freebies”</text>
+  <text x="277" y="273" font-size="15" fill="#334155" text-anchor="middle">tăng độ chính xác</text>
+  <text x="277" y="294" font-size="15" fill="#334155" text-anchor="middle">khi huấn luyện</text>
+  <line x1="224" y1="332" x2="330" y2="332" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="277" y="364" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">CVPR 2023</text>
+  <text x="277" y="408" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">15 <tspan font-size="15" font-weight="400" fill="#64748b">trang</tspan></text>
+
+  <!-- RT-DETR -->
+  <text x="435" y="184" font-size="22" font-weight="800" fill="#1d4ed8" text-anchor="middle">RT-DETR</text>
+  <text x="435" y="208" font-size="14" fill="#64748b" text-anchor="middle">Zhao et al.</text>
+  <text x="435" y="252" font-size="15" fill="#334155" text-anchor="middle">DETR chạy</text>
+  <text x="435" y="273" font-size="15" fill="#334155" text-anchor="middle">thời gian thực,</text>
+  <text x="435" y="294" font-size="15" fill="#334155" text-anchor="middle">thắng YOLO</text>
+  <line x1="382" y1="332" x2="488" y2="332" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="435" y="364" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">CVPR 2024</text>
+  <text x="435" y="408" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">14 <tspan font-size="15" font-weight="400" fill="#64748b">trang</tspan></text>
+
+  <!-- YOLOv9 -->
+  <text x="593" y="184" font-size="22" font-weight="800" fill="#c2410c" text-anchor="middle">YOLOv9</text>
+  <text x="593" y="208" font-size="14" fill="#64748b" text-anchor="middle">C.-Y. Wang et al.</text>
+  <text x="593" y="252" font-size="15" fill="#334155" text-anchor="middle">PGI + GELAN,</text>
+  <text x="593" y="273" font-size="15" fill="#334155" text-anchor="middle">giảm mất mát</text>
+  <text x="593" y="294" font-size="15" fill="#334155" text-anchor="middle">thông tin</text>
+  <line x1="540" y1="332" x2="646" y2="332" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="593" y="364" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">ECCV 2024</text>
+  <text x="593" y="408" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">18 <tspan font-size="15" font-weight="400" fill="#64748b">trang</tspan></text>
+
+  <!-- YOLOv10 -->
+  <text x="751" y="184" font-size="22" font-weight="800" fill="#c2410c" text-anchor="middle">YOLOv10</text>
+  <text x="751" y="208" font-size="14" fill="#64748b" text-anchor="middle">A. Wang et al.</text>
+  <text x="751" y="252" font-size="15" fill="#334155" text-anchor="middle">YOLO end-to-end,</text>
+  <text x="751" y="273" font-size="15" fill="#334155" text-anchor="middle">bỏ NMS bằng</text>
+  <text x="751" y="294" font-size="15" fill="#334155" text-anchor="middle">gán nhãn kép</text>
+  <line x1="698" y1="332" x2="804" y2="332" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="751" y="364" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">NeurIPS 2024</text>
+  <text x="751" y="408" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">21 <tspan font-size="15" font-weight="400" fill="#64748b">trang</tspan></text>
+
+  <!-- Số liệu tổng -->
+  <rect x="46" y="470" width="778" height="104" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="143" y="518" font-size="34" font-weight="800" fill="#0f172a" text-anchor="middle">5</text>
+  <text x="143" y="550" font-size="15" fill="#64748b" text-anchor="middle">bài báo arXiv</text>
+  <line x1="240" y1="490" x2="240" y2="554" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="338" y="518" font-size="34" font-weight="800" fill="#0f172a" text-anchor="middle">94</text>
+  <text x="338" y="550" font-size="15" fill="#64748b" text-anchor="middle">trang PDF</text>
+  <line x1="435" y1="490" x2="435" y2="554" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="532" y="518" font-size="34" font-weight="800" fill="#0f172a" text-anchor="middle">2020–24</text>
+  <text x="532" y="550" font-size="15" fill="#64748b" text-anchor="middle">giai đoạn xuất bản</text>
+  <line x1="630" y1="490" x2="630" y2="554" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="727" y="518" font-size="34" font-weight="800" fill="#0f172a" text-anchor="middle">2</text>
+  <text x="727" y="550" font-size="15" fill="#64748b" text-anchor="middle">hướng tiếp cận</text>
+
+  <!-- Lý do chọn -->
+  <rect x="46" y="602" width="778" height="126" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="72" y="640" font-size="18" font-weight="700" fill="#15803d">💡 Vì sao chọn bộ tài liệu này?</text>
+  <text x="72" y="674" font-size="17" fill="#14532d">Cùng bài toán object detection nhưng khác hướng tiếp cận</text>
+  <text x="72" y="702" font-size="17" fill="#14532d">→ nhiều câu hỏi so sánh và tổng hợp cần từ 2 nguồn trở lên.</text>
+
+  <!-- ================= PHẢI: metadata của 1 chunk ================= -->
+  <text x="880" y="58" font-size="22" font-weight="700" fill="#64748b" letter-spacing="2">MỖI ĐOẠN (CHUNK) MANG THEO METADATA</text>
+
+  <g filter="url(#sh)">
+    <rect x="880" y="82" width="674" height="476" rx="18" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
+  </g>
+  <text x="906" y="120" font-size="17" font-weight="700" fill="#334155">Ví dụ: chunk_id = 191 · strategy = semantic</text>
+  <line x1="906" y1="136" x2="1528" y2="136" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Nhóm 1: vị trí -->
+  <rect x="906" y="152" width="6" height="104" rx="3" fill="#0891b2"/>
+  <text x="926" y="172" font-size="14" font-weight="700" fill="#0891b2" letter-spacing="1">VỊ TRÍ TRONG TÀI LIỆU</text>
+  <text x="926" y="200" font-size="16" fill="#64748b" font-family="Consolas, monospace">source </text>
+  <text x="1036" y="200" font-size="16" fill="#0f172a">2304.08069v3.pdf</text>
+  <text x="926" y="225" font-size="16" fill="#64748b" font-family="Consolas, monospace">page</text>
+  <text x="1036" y="225" font-size="16" fill="#0f172a">13 → 13</text>
+  <text x="926" y="250" font-size="16" fill="#64748b" font-family="Consolas, monospace">section</text>
+  <text x="1036" y="250" font-size="16" fill="#0f172a">4. Visualization of Predictions with Different…</text>
+
+  <!-- Nhóm 2: thông tin bài báo -->
+  <rect x="906" y="274" width="6" height="104" rx="3" fill="#7c3aed"/>
+  <text x="926" y="294" font-size="14" font-weight="700" fill="#7c3aed" letter-spacing="1">THÔNG TIN BÀI BÁO</text>
+  <text x="926" y="322" font-size="16" fill="#64748b" font-family="Consolas, monospace">title</text>
+  <text x="1036" y="322" font-size="16" fill="#0f172a">DETRs Beat YOLOs on Real-time Object Detection</text>
+  <text x="926" y="347" font-size="16" fill="#64748b" font-family="Consolas, monospace">authors</text>
+  <text x="1036" y="347" font-size="16" fill="#0f172a">Yian Zhao, Wenyu Lv, … · 2023 · CVPR 2024</text>
+  <text x="926" y="372" font-size="16" fill="#64748b" font-family="Consolas, monospace">doi_url</text>
+  <text x="1036" y="372" font-size="16" fill="#2563eb">arxiv.org/abs/2304.08069</text>
+
+  <!-- Nhóm 3: nội dung -->
+  <rect x="906" y="396" width="6" height="140" rx="3" fill="#64748b"/>
+  <text x="926" y="416" font-size="14" font-weight="700" fill="#64748b" letter-spacing="1">NỘI DUNG (text)</text>
+  <rect x="926" y="428" width="602" height="108" rx="10" fill="#f8fafc"/>
+  <text x="944" y="456" font-size="15" font-style="italic" fill="#334155">“RT-DETR utilizes bipartite matching to predict the one-to-one</text>
+  <text x="944" y="480" font-size="15" font-style="italic" fill="#334155">object set, eliminating the need for suppressing overlapping</text>
+  <text x="944" y="504" font-size="15" font-style="italic" fill="#334155">boxes. Instead, it directly filters out low-confidence boxes</text>
+  <text x="944" y="528" font-size="15" font-style="italic" fill="#334155">with a score threshold…”</text>
+
+  <!-- Mũi tên xuống citation -->
+  <line x1="1217" y1="566" x2="1217" y2="606" stroke="#64748b" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="1236" y="592" font-size="15" fill="#64748b" font-family="Consolas, monospace">{short_ref}, {section}, trang {pages}</text>
+
+  <!-- Citation -->
+  <rect x="880" y="614" width="674" height="114" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="906" y="650" font-size="17" font-weight="700" fill="#1d4ed8">📄 Trích dẫn hiển thị trong câu trả lời</text>
+  <text x="906" y="686" font-size="17" fill="#0f172a">[RT-DETR, Zhao et al., 2023, 4. Visualization of Predictions</text>
+  <text x="906" y="710" font-size="17" fill="#0f172a">with Different Post-processing Thresholds, trang 13]</text>
+</svg>
+</body></html>

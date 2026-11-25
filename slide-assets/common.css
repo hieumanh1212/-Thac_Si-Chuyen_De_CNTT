@@ -1,0 +1,26 @@
+/* Dùng chung cho các ảnh slide: khung cố định 1600x800, chụp ở scale 2 => 3200x1600 */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+body {
+  width: 1600px; height: 800px; overflow: hidden; padding: 36px 46px;
+  font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; font-size: 18px;
+  --fixed: #d97706; --recursive: #0891b2; --semantic: #4f46e5;
+  --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc;
+}
+.cap { font-size: 21px; font-weight: 700; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin: 0 0 14px; }
+.card { background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 20px 24px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .07); }
+.soft { background: var(--soft); box-shadow: none; }
+.row { display: flex; gap: 22px; }
+.col { display: flex; flex-direction: column; gap: 18px; }
+.grow { flex: 1; min-width: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 15px; }
+.mono { font-family: Consolas, monospace; }
+.pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.arrow { color: #94a3b8; font-size: 34px; font-weight: 700; align-self: center; }
+.tag-fixed { color: var(--fixed); } .tag-recursive { color: var(--recursive); } .tag-semantic { color: var(--semantic); }
+.bg-fixed { background: var(--fixed); } .bg-recursive { background: var(--recursive); } .bg-semantic { background: var(--semantic); }
+.ok { color: #15803d; } .bad { color: #b91c1c; } .warn { color: #b45309; }
+h3 { margin: 0 0 8px; font-size: 22px; }
+p { margin: 0; line-height: 1.45; }

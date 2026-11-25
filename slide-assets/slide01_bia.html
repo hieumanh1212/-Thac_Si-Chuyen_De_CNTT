@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 1 - Bìa</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  html { background: #eef2ff; }
+  body { height: 900px; padding: 0; background: linear-gradient(135deg, #ffffff 0%, #eef2ff 55%, #e0e7ff 100%); color: #1e1b4b; position: relative; }
+  .left { position: absolute; left: 90px; top: 150px; width: 900px; }
+  .kicker { font-size: 22px; letter-spacing: 3px; color: #4338ca; font-weight: 700; text-transform: uppercase; }
+  h1 { font-size: 54px; line-height: 1.12; margin: 22px 0 18px; font-weight: 800; }
+  h1 span { color: #4f46e5; }
+  .sub { font-size: 26px; color: #334155; line-height: 1.45; }
+  .chips { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+  .chips span { border: 2px solid #a5b4fc; background: #fff; border-radius: 999px; padding: 8px 18px; font-size: 19px; color: #3730a3; font-weight: 600; }
+  .who { position: absolute; left: 90px; bottom: 80px; font-size: 21px; color: #475569; line-height: 1.6; }
+  .who b { color: #1e1b4b; font-size: 24px; }
+  /* minh họa bên phải: các trang tài liệu + đường nối tới câu trả lời */
+  .art { position: absolute; right: 70px; top: 130px; width: 560px; height: 640px; }
+  .page { position: absolute; width: 190px; height: 250px; background: #fff; border-radius: 12px; border: 2px solid #c7d2fe; box-shadow: 0 10px 30px rgba(67,56,202,.15); padding: 22px 18px; }
+  .page i { display: block; height: 9px; border-radius: 5px; background: #e2e8f0; margin-bottom: 12px; }
+  .page i.hl { background: #fde68a; }
+  .page b { display: inline-block; background: #dc2626; color: #fff; font-size: 13px; padding: 2px 8px; border-radius: 4px; margin-bottom: 16px; }
+  .ans { position: absolute; left: 140px; bottom: 0; width: 420px; background: #fff; color: #0f172a; border-radius: 16px; padding: 20px 22px; border: 2px solid #a5b4fc; box-shadow: 0 12px 34px rgba(67,56,202,.18); font-size: 17px; line-height: 1.5; }
+  .ans .c { display: inline-block; background: #e0e7ff; color: #3730a3; border-radius: 999px; padding: 1px 10px; font-size: 14px; font-weight: 600; }
+</style></head>
+<body>
+  <div class="left">
+    <div class="kicker">Chuyên đề Công nghệ thông tin · Đề tài 3</div>
+    <h1>Trợ lý nghiên cứu đa tài liệu<br>với <span>Hybrid RAG</span></h1>
+    <div class="sub">Hỏi đáp, so sánh và tổng hợp trên nhiều bài báo khoa học,<br>mỗi ý trả lời đều kèm trích dẫn nguồn</div>
+    <div class="chips"><span>BM25 + FAISS + RRF</span><span>3 chiến lược chunking</span><span>Trích dẫn tự động</span><span>Đánh giá 15 câu hỏi</span></div>
+  </div>
+  <div class="who"><b>Đặng Mạnh Hiếu</b><br>Thạc sĩ Công nghệ thông tin · Kì 2</div>
+
+  <div class="art">
+    <div class="page" style="left:0;top:20px;transform:rotate(-8deg)"><b>PDF</b><i></i><i style="width:80%"></i><i class="hl"></i><i style="width:70%"></i><i></i><i style="width:60%"></i></div>
+    <div class="page" style="left:170px;top:0;transform:rotate(3deg)"><b>PDF</b><i style="width:85%"></i><i></i><i style="width:75%"></i><i class="hl" style="width:90%"></i><i></i><i style="width:55%"></i></div>
+    <div class="page" style="left:340px;top:40px;transform:rotate(10deg)"><b>PDF</b><i></i><i class="hl" style="width:80%"></i><i></i><i style="width:65%"></i><i></i><i style="width:70%"></i></div>
+    <div class="ans">💬 RT-DETR khớp một–một nên không cần NMS <span class="c">RT-DETR, 2023 · tr.13</span>; YOLOv10-S nhanh hơn RT-DETR-R18 khoảng 1,8 lần <span class="c">YOLOv10, 2024 · tr.1-2</span></div>
+  </div>
+</body></html>

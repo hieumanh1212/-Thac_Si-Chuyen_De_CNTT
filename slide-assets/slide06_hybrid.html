@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 6 - Hybrid retrieval</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .wrap { display: flex; gap: 26px; }
+  .left { width: 560px; display: flex; flex-direction: column; gap: 14px; }
+  .right { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .q { background: #eff6ff; border: 2px solid #93c5fd; border-radius: 14px; padding: 12px 16px; font-size: 17px; }
+  .two { display: flex; gap: 14px; }
+  .eng { flex: 1; border-radius: 14px; padding: 14px 16px; border: 2px solid; }
+  .eng.bm { background: #fffbeb; border-color: #fcd34d; }
+  .eng.fa { background: #ecfeff; border-color: #67e8f9; }
+  .eng b { font-size: 19px; display: block; }
+  .eng .k { font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: 1px; margin: 2px 0 8px; }
+  .eng p { font-size: 15.5px; color: #334155; }
+  .eng .ex { margin-top: 8px; font-size: 14.5px; background: rgba(255,255,255,.7); border-radius: 8px; padding: 6px 8px; }
+  .down { text-align: center; color: #94a3b8; font-size: 26px; font-weight: 800; line-height: 1; }
+  .rrf { background: #eef2ff; border: 2px solid #a5b4fc; border-radius: 14px; padding: 14px 18px; text-align: center; }
+  .rrf .f { font-size: 30px; font-weight: 700; color: #3730a3; font-family: "Cambria Math", "Segoe UI", serif; }
+  .rrf p { font-size: 15.5px; color: #475569; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 16.5px; }
+  th { text-align: left; font-size: 14px; color: var(--muted); font-weight: 700; padding: 8px 10px; border-bottom: 2px solid var(--line); letter-spacing: .5px; }
+  td { padding: 10px; border-bottom: 1px solid #f1f5f9; }
+  td.c, th.c { text-align: center; }
+  .rk { display: inline-block; min-width: 38px; text-align: center; border-radius: 999px; padding: 1px 8px; font-weight: 700; font-size: 15px; background: #f1f5f9; }
+  .rk.top { background: #c7d2fe; color: #1e1b4b; box-shadow: inset 0 0 0 2px #6366f1; }
+  .src { font-weight: 700; }
+  .calc { display: flex; gap: 16px; }
+  .calc .card { flex: 1; padding: 14px 18px; }
+  .calc .m { font-family: Consolas, monospace; font-size: 15.5px; color: #334155; margin: 6px 0; }
+  .calc .r { font-size: 22px; font-weight: 800; }
+</style></head>
+<body>
+<div class="wrap">
+  <div class="left">
+    <div class="cap" style="margin:0">Hai cách tìm chạy song song</div>
+    <div class="q">❓ “So sánh cách <b>YOLOv10</b> và <b>RT-DETR</b> loại bỏ bước <b>NMS</b>.”</div>
+    <div class="two">
+      <div class="eng bm"><b>🔤 BM25</b><div class="k">KHỚP TỪ KHÓA · TOP-8</div>
+        <p>Đếm từ trùng, ưu tiên từ hiếm. Mạnh với tên riêng, thuật ngữ.</p>
+        <div class="ex">Bắt được “RT-DETR”, “NMS”… nhưng không hiểu “loại bỏ” ≈ “eliminate”.</div></div>
+      <div class="eng fa"><b>🧭 FAISS</b><div class="k">NGỮ NGHĨA · TOP-8</div>
+        <p>So vector embedding. Hiểu câu diễn đạt khác, kể cả khác ngôn ngữ.</p>
+        <div class="ex">Câu hỏi tiếng Việt vẫn khớp được đoạn tiếng Anh cùng ý.</div></div>
+    </div>
+    <div class="down">↓ ↓</div>
+    <div class="rrf">
+      <div class="f">RRF(d) = Σ 1 / (60 + hạng)</div>
+      <p>Chỉ dùng <b>thứ hạng</b>, không dùng điểm gốc (vì thang điểm BM25 và cosine khác nhau).<br>Đoạn được <b>cả hai</b> cách xếp cao sẽ thắng → chọn <b>Top-5</b>.</p>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="cap" style="margin:0">Kết quả thật cho câu hỏi trên (Semantic + Hybrid)</div>
+    <div class="card" style="padding:10px 16px">
+      <table>
+        <thead><tr><th>#</th><th>Đoạn</th><th class="c">BM25</th><th class="c">FAISS</th><th class="c">Điểm RRF</th></tr></thead>
+        <tbody>
+          <tr><td><b>1</b></td><td><span class="src">YOLOv10</span> · tr.1-2 (Introduction)</td><td class="c"><span class="rk">#5</span></td><td class="c"><span class="rk top">#1</span></td><td class="c"><b>0.0318</b></td></tr>
+          <tr><td><b>2</b></td><td><span class="src">RT-DETR</span> · tr.13 (Post-processing)</td><td class="c"><span class="rk">#3</span></td><td class="c"><span class="rk">#3</span></td><td class="c"><b>0.0317</b></td></tr>
+          <tr><td><b>3</b></td><td><span class="src">RT-DETR</span> · tr.1 (Introduction)</td><td class="c"><span class="rk top">#1</span></td><td class="c"><span class="rk">#8</span></td><td class="c">0.0311</td></tr>
+          <tr><td><b>4</b></td><td><span class="src">YOLOv10</span> · tr.8 (So sánh SOTA)</td><td class="c"><span class="rk">#7</span></td><td class="c"><span class="rk">#2</span></td><td class="c">0.0311</td></tr>
+          <tr><td><b>5</b></td><td><span class="src">RT-DETR</span> · tr.2 (Introduction)</td><td class="c"><span class="rk">#6</span></td><td class="c"><span class="rk">#5</span></td><td class="c">0.0305</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="calc">
+      <div class="card"><b>Đoạn #1 · YOLOv10 tr.1-2</b>
+        <div class="m">1/(60+5) + 1/(60+1)<br>= 0.0154 + 0.0164</div>
+        <div class="r">= 0.0318</div></div>
+      <div class="card"><b>Đoạn #3 · RT-DETR tr.1</b>
+        <div class="m">1/(60+1) + 1/(60+8)<br>= 0.0164 + 0.0147</div>
+        <div class="r">= 0.0311</div></div>
+    </div>
+    <div class="card soft" style="padding:14px 18px">
+      <p style="font-size:16.5px">✅ Top-5 có đủ <b>cả 2 bài</b> cần so sánh. Dùng riêng BM25 hay riêng FAISS, Top-3 chỉ có 1 trong 2 bài (Recall@3 = 0.5). Kết hợp thì đạt <b>Recall@3 = 1.0</b>.</p>
+    </div>
+  </div>
+</div>
+</body></html>
