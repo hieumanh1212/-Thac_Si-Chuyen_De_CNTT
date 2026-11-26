@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 2 - Nội dung</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { padding: 60px 64px; }
+  .head h1 { font-size: 50px; }
+  .grid { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(4, 140px); gap: 26px 40px; }
+  .grid .card { display: flex; align-items: center; gap: 22px; padding: 0 28px; }
+  .grid h3 { font-size: 23px; }
+  .grid p { font-size: 16px; color: var(--muted); margin-top: 4px; }
+  .parts { border: 2px dashed #cbd5e1; border-radius: 16px; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 28px; }
+  .parts .label { color: #64748b; font-size: 14px; }
+  .parts .line { display: flex; gap: 10px; flex-wrap: wrap; font-size: 16px; color: var(--text); }
+  .parts .line b { font-weight: 800; }
+</style></head>
+<body>
+  <div class="head"><h1 class="underline">Nội dung trình bày</h1></div>
+  <div class="grid">
+    <div class="card c-blue"><div class="num">1</div><div><h3>Bài toán</h3><p>Đầu vào, đầu ra và yêu cầu của trợ lý nghiên cứu</p></div></div>
+    <div class="card c-violet"><div class="num">2</div><div><h3>Bộ dữ liệu sử dụng</h3><p>5 bài báo arXiv về object detection, metadata từng đoạn</p></div></div>
+    <div class="card c-teal"><div class="num">3</div><div><h3>Kiến trúc hệ thống</h3><p>Giai đoạn chuẩn bị (dựng index) và giai đoạn trả lời</p></div></div>
+    <div class="card c-amber"><div class="num">4</div><div><h3>Chia đoạn (chunking)</h3><p>So sánh 3 chiến lược: Fixed-size, Recursive, Semantic</p></div></div>
+    <div class="card c-orange"><div class="num">5</div><div><h3>Tìm kiếm kết hợp</h3><p>BM25 + FAISS chạy song song, ghép thứ hạng bằng RRF</p></div></div>
+    <div class="card c-indigo"><div class="num">6</div><div><h3>Quy tắc trích dẫn</h3><p>LLM chọn số đoạn; code gắn nguồn từ metadata</p></div></div>
+    <div class="card c-green"><div class="num">7</div><div><h3>Demo và kết quả</h3><p>Giao diện web, so sánh chiến lược, 15 câu hỏi đánh giá</p></div></div>
+    <div class="parts">
+      <div class="label">BA PHẦN CỦA BÁO CÁO</div>
+      <div class="line"><span><b>Phần 1</b> Bài toán (1)</span><span class="muted">·</span><span><b>Phần 2</b> Thiết kế (2 – 6)</span></div>
+      <div class="line"><span><b>Phần 3</b> Demo và kết quả (7)</span></div>
+    </div>
+  </div>
+<script src="icons.js"></script>
+</body></html>

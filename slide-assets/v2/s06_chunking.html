@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 6 - Chunking</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .three { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .three .card { padding: 18px 22px; }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .top h3 { font-size: 22px; color: var(--d); flex: 1; }
+  .top .big { font-size: 38px; font-weight: 800; line-height: 1; } .top small { font-size: 15px; color: var(--muted); }
+  .three p { font-size: 15.5px; margin: 10px 0; min-height: 46px; }
+  .param { font-family: Consolas, monospace; font-size: 14px; color: var(--d); background: var(--tt); border-radius: 8px; padding: 5px 10px; display: inline-block; }
+  .chart { margin-top: 22px; border-color: #94a3b8; padding: 18px 24px; }
+  .ch { display: flex; align-items: baseline; gap: 12px; }
+  .ch h3 { font-size: 19px; } .ch .muted { font-size: 16px; } .ch .r { margin-left: auto; font-size: 14px; color: var(--muted); }
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 6px; }
+  .notes div { background: var(--t); border: 1.6px solid var(--tt); border-radius: 12px; padding: 10px 14px; font-size: 15px; line-height: 1.5; color: var(--text); }
+  .notes b { color: var(--d); }
+</style></head>
+<body>
+  <div class="head"><h1>Chia đoạn (chunking)</h1><div class="sub">Ba chiến lược cắt tài liệu thành đoạn trước khi đánh chỉ mục</div></div>
+  <div class="three">
+    <div class="card c-amber"><div class="top"><span class="ico c-amber" data-i="scissors"></span><h3>Fixed-size</h3><span class="big">369</span><small>đoạn</small></div>
+      <p>Cắt đều theo số ký tự, chồng lấn một phần. Không quan tâm câu hay mục.</p><span class="param">800 ký tự · overlap 100</span></div>
+    <div class="card c-cyan"><div class="top"><span class="ico c-cyan" data-i="list"></span><h3>Recursive</h3><span class="big">435</span><small>đoạn</small></div>
+      <p>Ưu tiên cắt ở đoạn văn → dòng → câu → từ. Không vắt qua 2 mục.</p><span class="param">≤ 800 ký tự · overlap 100 · giữ ranh giới mục</span></div>
+    <div class="card c-indigo"><div class="top"><span class="ico c-indigo" data-i="sparkle"></span><h3>Semantic</h3><span class="big">340</span><small>đoạn</small></div>
+      <p>Cắt ở chỗ nội dung “đổi chủ đề”, đo bằng embedding của các câu liền nhau.</p><span class="param">phân vị 90 · 200–1200 ký tự · giữ mục</span></div>
+  </div>
+
+  <div class="card chart">
+    <div class="ch"><h3>Cùng một đoạn văn bị cắt thế nào?</h3><span class="muted">YOLOv7, trang 4–5 (chunk thật trong index)</span>
+      <span class="r">mỗi khối = 1 chunk · vạch chéo = phần chồng lấn</span></div>
+    <svg id="bars" width="1436" height="268" viewBox="0 0 1436 268" font-family="Be Vietnam Pro, Segoe UI, sans-serif"></svg>
+    <div class="notes">
+      <div class="c-amber"><b>Fixed:</b> đoạn #109 vắt qua 2 mục (4.1 → 4.2) và dừng giữa câu: “…improve the performance of the model <b>on</b>”.</div>
+      <div class="c-cyan"><b>Recursive:</b> bắt đầu đúng tiêu đề mục 4.2, dừng ở cuối câu, nhưng đoạn ngắn và vụn hơn.</div>
+      <div class="c-indigo"><b>Semantic:</b> đoạn dài hơn (~1000 ký tự), giữ trọn phần giải thích <i>lead head / auxiliary head</i>.</div>
+    </div>
+  </div>
+<script src="icons.js"></script>
+<script>
+  // Ranh giới chunk thật (vị trí ký tự) lấy từ index
+  const X0 = 150, X1 = 1420, C0 = 17000, C1 = 22300;
+  const x = c => X0 + (c - C0) / (C1 - C0) * (X1 - X0);
+  const svg = document.getElementById('bars');
+  let h = '<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+    + '<rect width="8" height="8" fill="#d97706"/><rect width="4" height="8" fill="#fff" fill-opacity=".75"/></pattern></defs>';
+  const rows = [
+    { name: 'Fixed', y: 46, color: '#b45309', dark: '#e08a1e', light: '#f2c48a',
+      segs: [[17000,17600],[17500,18300],[18200,19000],[18900,19700],[19600,20400],[20300,21100],[21000,21800],[21700,22300]], overlap: true },
+    { name: 'Recursive', y: 116, color: '#0e7490', dark: '#219ebc', light: '#8fd0de',
+      segs: [[17256,17820],[17820,18578],[18578,19247],[19247,20009],[20009,20468],[20468,21267],[21267,22029],[22029,22300]] },
+    { name: 'Semantic', y: 186, color: '#4338ca', dark: '#6366f1', light: '#b4b6f6',
+      segs: [[17000,17820],[17820,18797],[18797,19817],[19817,20988],[20988,22154],[22154,22300]] },
+  ];
+  rows.forEach(r => {
+    h += `<text x="0" y="${r.y + 32}" font-size="18" font-weight="800" fill="${r.color}">${r.name}</text>`;
+    r.segs.forEach((s, i) => {
+      const gap = r.overlap ? 0 : 2;
+      h += `<rect x="${x(s[0]) + gap}" y="${r.y}" width="${x(s[1]) - x(s[0]) - 2 * gap}" height="50" rx="6" fill="${i % 2 ? r.light : r.dark}"/>`;
+    });
+    if (r.overlap) r.segs.slice(1).forEach(s => {
+      h += `<rect x="${x(s[0])}" y="${r.y}" width="${x(s[0] + 100) - x(s[0])}" height="50" fill="url(#hatch)"/>`;
+    });
+  });
+  const sx = x(17828);
+  h += `<line x1="${sx}" y1="30" x2="${sx}" y2="244" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6 5"/>`;
+  h += `<text x="${sx + 8}" y="24" font-size="15" font-weight="800" fill="#b91c1c">Mục 4.1 | Mục 4.2</text>`;
+  h += `<line x1="${X0}" y1="248" x2="${X1}" y2="248" stroke="#cbd5e1" stroke-width="2"/>`;
+  for (let c = 17000; c <= 22000; c += 1000)
+    h += `<text x="${x(c)}" y="266" font-size="13" fill="#64748b" text-anchor="middle">${(c / 1000).toFixed(3)}</text>`;
+  h += `<text x="${X1}" y="266" font-size="13" fill="#64748b" text-anchor="end">ký tự</text>`;
+  svg.innerHTML = h;
+</script>
+</body></html>

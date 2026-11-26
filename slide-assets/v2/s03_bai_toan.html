@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 3 - Bài toán</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .main { margin-top: 28px; display: flex; gap: 34px; height: 620px; }
+  .prob { width: 430px; border: 2px solid #2563eb; border-radius: 18px; padding: 24px 26px; display: flex; flex-direction: column; gap: 12px; }
+  .prob .label { padding-bottom: 12px; border-bottom: 2px solid var(--line); font-size: 18px; }
+  .prob p { font-size: 17px; }
+  .prob ul { margin: 0; padding-left: 20px; color: var(--text); font-size: 16px; line-height: 1.75; }
+  .flow { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .flow > .label { color: #64748b; margin-bottom: 18px; }
+  .lane { flex: 1; display: flex; align-items: center; gap: 12px; }
+  .prob { gap: 16px; } .prob ul { line-height: 1.95; font-size: 16.5px; }
+  .ans h3 { white-space: nowrap; font-size: 18px; }
+  .stack { width: 312px; display: flex; flex-direction: column; gap: 18px; }
+  .card h3 { font-size: 19px; }
+  .hd { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .q { font-size: 17px; line-height: 1.5; color: var(--ink); }
+  .papers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .paper { white-space: nowrap; gap: 6px; display: flex; justify-content: space-between; border: 1.6px solid #cbd5e1; border-radius: 9px; padding: 5px 10px; font-size: 14.5px; }
+  .paper.on { border-color: #7c3aed; background: #ede9fe; font-weight: 700; color: #5b21b6; }
+  .paper span:last-child { color: var(--muted); font-weight: 400; }
+  .bot { width: 272px; }
+  .step { background: #fff; border: 1.6px solid #c7d2fe; border-radius: 12px; padding: 9px 14px; margin-top: 10px; }
+  .step b { font-size: 16px; color: #3730a3; }
+  .step div { font-size: 14.5px; color: var(--muted); }
+  .ans { flex: 1; min-width: 0; }
+  .item { padding: 10px 0; border-bottom: 1.6px solid var(--line); }
+  .item b { font-size: 16.5px; }
+  .item p { font-size: 15px; margin: 2px 0 7px; }
+  .warn { margin-top: 12px; display: flex; gap: 10px; align-items: center; background: #fffbeb; border: 1.6px solid #fcd34d; border-radius: 10px; padding: 8px 12px; font-size: 14.5px; color: #92400e; }
+  .warn .ico { width: 30px; height: 30px; } .warn .ico svg { width: 16px; height: 16px; }
+  .note { margin-top: 22px; }
+</style></head>
+<body>
+  <div class="head"><h1>Bài toán</h1><div class="sub">Trợ lý trả lời câu hỏi nghiên cứu dựa trên nhiều bài báo cùng lúc</div></div>
+  <div class="main">
+    <div class="prob c-blue">
+      <div class="label">Bài toán</div>
+      <div><span class="pill c-blue">ĐẦU VÀO</span></div>
+      <p>Một <b>câu hỏi</b> bằng tiếng Việt và một<br><b>kho bài báo PDF</b> tiếng Anh (5 bài, 94 trang)</p>
+      <div style="margin-top:6px"><span class="pill c-green">ĐẦU RA</span></div>
+      <p><b>Câu trả lời</b> tổng hợp từ nhiều bài,<br>mỗi ý kèm <b>trích dẫn nguồn</b></p>
+      <div style="margin-top:6px"><span class="pill c-amber">YÊU CẦU</span></div>
+      <ul>
+        <li>Tìm đúng đoạn trên <b>cả 5 bài</b> cùng lúc</li>
+        <li>Hiểu cả <b>từ khóa</b> lẫn <b>ý nghĩa</b> câu hỏi</li>
+        <li>Ghi rõ <b>tên bài, mục, số trang</b></li>
+        <li>Thiếu thông tin thì <b>nói rõ</b>, không bịa</li>
+        <li>So sánh, tổng hợp được <b>nhiều nguồn</b></li>
+      </ul>
+    </div>
+
+    <div class="flow">
+      <div class="label">Ví dụ: hệ trả lời một câu hỏi như thế nào?</div>
+      <div class="lane">
+        <div class="stack">
+          <div class="card c-blue">
+            <div class="hd"><span class="ico sm c-blue" data-i="help"></span><h3>Câu hỏi</h3></div>
+            <div class="q">“So sánh cách YOLOv10 và RT-DETR loại bỏ bước NMS.”</div>
+          </div>
+          <div class="card c-violet">
+            <div class="hd"><span class="ico sm c-violet" data-i="book"></span><h3>Kho tài liệu</h3></div>
+            <div class="papers">
+              <div class="paper"><span>DETR</span><span>2020</span></div>
+              <div class="paper"><span>YOLOv7</span><span>2022</span></div>
+              <div class="paper on"><span>RT-DETR</span><span>2023</span></div>
+              <div class="paper"><span>YOLOv9</span><span>2024</span></div>
+              <div class="paper on"><span>YOLOv10</span><span>2024</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="arrow"></span>
+        <div class="card tint c-indigo bot">
+          <div class="hd"><span class="ico sm c-indigo" data-i="bot"></span><h3>Trợ lý Hybrid RAG</h3></div>
+          <div class="step"><b>① Tìm đoạn liên quan</b><div>BM25 + FAISS trên cả 5 bài</div></div>
+          <div class="step"><b>② Chọn đoạn tốt nhất</b><div>ghép thứ hạng bằng RRF</div></div>
+          <div class="step"><b>③ LLM viết câu trả lời</b><div>chỉ dựa trên các đoạn đó</div></div>
+        </div>
+        <span class="arrow"></span>
+        <div class="card c-green ans">
+          <div class="hd"><span class="ico sm c-green" data-i="check"></span><h3>Câu trả lời có nguồn</h3></div>
+          <div class="item"><b>RT-DETR</b><p>Khớp một–một nên không cần NMS, chỉ lọc hộp theo ngưỡng điểm.</p>
+            <span class="chip c-blue">RT-DETR, 2023 · trang 13</span></div>
+          <div class="item" style="border:0"><b>YOLOv10</b><p>Bộ dò end-to-end không NMS; YOLOv10-S nhanh hơn RT-DETR-R18 khoảng 1,8 lần.</p>
+            <span class="chip c-violet">YOLOv10, 2024 · trang 1-2</span></div>
+          <div class="warn"><span class="ico c-amber" data-i="alert"></span>Thiếu thì nói rõ là thiếu</div>
+        </div>
+      </div>
+      <div class="note"><span class="ico sm c-slate" data-i="info"></span>
+        <span><b>Nguyên tắc:</b> câu trả lời chỉ dựa trên tài liệu được cung cấp; LLM không dùng kiến thức bên ngoài.</span></div>
+    </div>
+  </div>
+<script src="icons.js"></script>
+</body></html>

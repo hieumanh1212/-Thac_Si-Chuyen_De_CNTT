@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 9 - Demo</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .grid { margin-top: 24px; display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr 1fr; gap: 16px 20px; height: 696px; }
+  .shot { display: flex; flex-direction: column; border: 2px solid var(--c); border-radius: 16px; overflow: hidden; background: #fff;
+    box-shadow: 0 4px 14px rgba(15,23,42,.08); min-height: 0; }
+  .main { grid-row: 1 / span 3; }
+  .bar { flex: none; display: flex; align-items: center; gap: 10px; background: var(--t); border-bottom: 2px solid var(--tt); padding: 8px 14px; }
+  .bar .ico { width: 30px; height: 30px; } .bar .ico svg { width: 16px; height: 16px; }
+  .bar b { font-size: 17px; font-weight: 800; }
+  .bar span.d { color: var(--muted); font-size: 14.5px; }
+  .view { flex: 1; overflow: hidden; position: relative; min-height: 0; }
+  .view img { position: absolute; display: block; }
+</style></head>
+<body>
+  <div class="head"><h1>Demo và kết quả</h1><div class="sub">Giao diện web chạy thật: hỏi đáp có trích dẫn, so sánh chiến lược, thống kê và bộ câu hỏi đánh giá</div></div>
+  <div class="grid">
+    <div class="shot main c-blue">
+      <div class="bar"><span class="ico c-blue" data-i="message"></span><b>Hỏi đáp</b><span class="d">cấu hình dạng luồng xử lý · câu trả lời kèm trích dẫn · bật/tắt LLM</span></div>
+      <div class="view"><img src="../screens/ui_ask.png" style="width:129%;left:-29%;top:-14px"></div>
+    </div>
+    <div class="shot c-orange">
+      <div class="bar"><span class="ico c-orange" data-i="compare"></span><b>So sánh chiến lược</b><span class="d">cùng câu hỏi, 3 cách chunking</span></div>
+      <div class="view"><img src="../screens/ui_compare.png" style="width:150%;left:-37%;top:-196px"></div>
+    </div>
+    <div class="shot c-teal">
+      <div class="bar"><span class="ico c-teal" data-i="chart"></span><b>Thống kê</b><span class="d">số đoạn, độ dài, thời gian dựng index</span></div>
+      <div class="view"><img src="../screens/ui_stats.png" style="width:150%;left:-37%;top:-100px"></div>
+    </div>
+    <div class="shot c-violet">
+      <div class="bar"><span class="ico c-violet" data-i="help"></span><b>Câu hỏi</b><span class="d">15 câu đánh giá, phân loại từng trường hợp</span></div>
+      <div class="view"><img src="../screens/ui_questions.png" style="width:150%;left:-37%;top:-494px"></div>
+    </div>
+  </div>
+<script src="icons.js"></script>
+</body></html>

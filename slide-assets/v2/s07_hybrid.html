@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 7 - Hybrid</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .main { margin-top: 24px; display: flex; gap: 36px; }
+  .left { width: 600px; display: flex; flex-direction: column; }
+  .right { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .main .label.g { color: #64748b; margin-bottom: 12px; }
+  .q { display: flex; align-items: center; gap: 12px; font-size: 17px; padding: 14px 18px; }
+  .two { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .two .card { padding: 16px 18px; }
+  .two .hd { display: flex; align-items: center; gap: 10px; }
+  .two h3 { font-size: 21px; }
+  .two .label { font-size: 12.5px; margin: 8px 0 6px; }
+  .two p { font-size: 15px; }
+  .two .ex { margin-top: 10px; background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 14px; color: var(--text); line-height: 1.45; }
+  .down { display: flex; justify-content: center; gap: 120px; height: 44px; align-items: center; }
+  .rrf { text-align: center; padding: 18px 20px; }
+  .rrf .f { font-family: Cambria, "Times New Roman", serif; font-size: 40px; font-weight: 700; color: #3730a3; }
+  .rrf p { font-size: 15px; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th { text-align: left; font-size: 13.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); padding: 4px 8px 10px; border-bottom: 2px solid var(--line); }
+  td { padding: 9px 8px; border-bottom: 1.6px solid #f1f5f9; color: var(--text); }
+  td:first-child { font-weight: 800; color: var(--ink); width: 36px; }
+  .c { text-align: center; }
+  .rk { display: inline-block; min-width: 46px; text-align: center; border-radius: 999px; background: #f1f5f9; font-weight: 700; font-size: 14.5px; padding: 2px 8px; color: var(--ink); }
+  .rk.on { background: #e0e7ff; color: #3730a3; box-shadow: 0 0 0 2px #6366f1 inset; }
+  .tbl { padding: 14px 18px 6px; }
+  .calc { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .calc .card { padding: 14px 18px; }
+  .calc h3 { font-size: 17px; }
+  .calc .m { font-family: Consolas, monospace; font-size: 14.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  .calc .s { font-size: 24px; font-weight: 800; margin-top: 2px; }
+  .ok { margin-top: 16px; display: flex; gap: 14px; align-items: center; font-size: 16px; padding: 14px 18px; }
+</style></head>
+<body>
+  <div class="head"><h1>Tìm kiếm kết hợp (Hybrid)</h1><div class="sub">BM25 và FAISS chạy song song trên cùng câu hỏi, ghép thứ hạng bằng RRF</div></div>
+  <div class="main">
+    <div class="left">
+      <div class="label g">Hai cách tìm chạy song song</div>
+      <div class="card tint c-blue q"><span class="ico sm c-blue" data-i="help"></span>
+        <span>“So sánh cách <b>YOLOv10</b> và <b>RT-DETR</b> loại bỏ bước <b>NMS</b>.”</span></div>
+      <div class="two">
+        <div class="card tint c-amber"><div class="hd"><span class="ico sm c-amber" data-i="hash"></span><h3>BM25</h3></div>
+          <div class="label">Khớp từ khóa · Top-8</div>
+          <p>Đếm từ trùng, ưu tiên từ hiếm. Mạnh với tên riêng, thuật ngữ.</p>
+          <div class="ex">Bắt được “RT-DETR”, “NMS”… nhưng không hiểu “loại bỏ” ≈ “eliminate”.</div></div>
+        <div class="card tint c-cyan"><div class="hd"><span class="ico sm c-cyan" data-i="layers"></span><h3>FAISS</h3></div>
+          <div class="label">Ngữ nghĩa · Top-8</div>
+          <p>So vector embedding. Hiểu câu diễn đạt khác, kể cả khác ngôn ngữ.</p>
+          <div class="ex">Câu hỏi tiếng Việt vẫn khớp được đoạn tiếng Anh cùng ý.</div></div>
+      </div>
+      <div class="down"><span class="arrow down"></span><span class="arrow down"></span></div>
+      <div class="card tint c-indigo rrf">
+        <div class="f">RRF(d) = Σ 1 / (60 + hạng)</div>
+        <p>Chỉ dùng <b>thứ hạng</b>, không dùng điểm gốc (vì thang điểm BM25 và cosine khác nhau).
+          Đoạn được <b>cả hai</b> cách xếp cao sẽ thắng → chọn <b>Top-5</b>.</p>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="label g">Kết quả thật cho câu hỏi trên (Semantic + Hybrid)</div>
+      <div class="card tbl c-slate" style="border-color:#cbd5e1">
+        <table>
+          <tr><th>#</th><th>Đoạn</th><th class="c">BM25</th><th class="c">FAISS</th><th class="c">Điểm RRF</th></tr>
+          <tr><td>1</td><td><b>YOLOv10</b> · tr.1-2 (Introduction)</td><td class="c"><span class="rk">#5</span></td><td class="c"><span class="rk on">#1</span></td><td class="c"><b>0.0318</b></td></tr>
+          <tr><td>2</td><td><b>RT-DETR</b> · tr.13 (Post-processing)</td><td class="c"><span class="rk">#3</span></td><td class="c"><span class="rk">#3</span></td><td class="c"><b>0.0317</b></td></tr>
+          <tr><td>3</td><td><b>RT-DETR</b> · tr.1 (Introduction)</td><td class="c"><span class="rk on">#1</span></td><td class="c"><span class="rk">#8</span></td><td class="c">0.0311</td></tr>
+          <tr><td>4</td><td><b>YOLOv10</b> · tr.8 (So sánh SOTA)</td><td class="c"><span class="rk">#7</span></td><td class="c"><span class="rk">#2</span></td><td class="c">0.0311</td></tr>
+          <tr><td>5</td><td><b>RT-DETR</b> · tr.2 (Introduction)</td><td class="c"><span class="rk">#6</span></td><td class="c"><span class="rk">#5</span></td><td class="c">0.0305</td></tr>
+        </table>
+      </div>
+      <div class="calc">
+        <div class="card c-slate" style="border-color:#cbd5e1"><h3>Đoạn #1 · YOLOv10 tr.1-2</h3>
+          <div class="m">1/(60+5) + 1/(60+1)<br>= 0.0154 + 0.0164</div><div class="s">= 0.0318</div></div>
+        <div class="card c-slate" style="border-color:#cbd5e1"><h3>Đoạn #3 · RT-DETR tr.1</h3>
+          <div class="m">1/(60+1) + 1/(60+8)<br>= 0.0164 + 0.0147</div><div class="s">= 0.0311</div></div>
+      </div>
+      <div class="card tint c-green ok"><span class="ico c-green" data-i="check"></span>
+        <span>Top-5 có đủ <b>cả 2 bài</b> cần so sánh. Dùng riêng BM25 hay riêng FAISS, Top-3 chỉ có 1 trong 2 bài
+          (Recall@3 = 0.5). Kết hợp thì đạt <b>Recall@3 = 1.0</b>.</span></div>
+    </div>
+  </div>
+<script src="icons.js"></script>
+</body></html>

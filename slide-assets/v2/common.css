@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=block');
+/* Khung slide 16:9 1600x900, chụp scale 2 => 3200x1800 */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+body {
+  width: 1600px; height: 900px; overflow: hidden; padding: 46px 64px 40px; position: relative;
+  font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif; color: #0f172a; font-size: 16px;
+  --ink: #0f172a; --text: #334155; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc;
+}
+b, strong { font-weight: 700; color: var(--ink); }
+p { margin: 0; line-height: 1.5; color: var(--text); }
+h3 { margin: 0; font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+.mono { font-family: Consolas, "Cascadia Mono", monospace; }
+
+/* bảng màu: --c viền, --t nền nhạt, --tt nền đậm hơn, --d chữ đậm */
+.c-blue   { --c:#2563eb; --t:#f5f9ff; --tt:#dbeafe; --d:#1d4ed8; }
+.c-indigo { --c:#4f46e5; --t:#f6f6ff; --tt:#e0e7ff; --d:#4338ca; }
+.c-violet { --c:#7c3aed; --t:#faf7ff; --tt:#ede9fe; --d:#6d28d9; }
+.c-teal   { --c:#0d9488; --t:#f2fdfb; --tt:#ccfbf1; --d:#0f766e; }
+.c-green  { --c:#16a34a; --t:#f3fdf6; --tt:#dcfce7; --d:#15803d; }
+.c-amber  { --c:#d97706; --t:#fffbf2; --tt:#fef3c7; --d:#b45309; }
+.c-orange { --c:#ea580c; --t:#fff8f3; --tt:#ffedd5; --d:#c2410c; }
+.c-cyan   { --c:#0891b2; --t:#f2fcfe; --tt:#cffafe; --d:#0e7490; }
+.c-red    { --c:#dc2626; --t:#fef6f6; --tt:#fee2e2; --d:#b91c1c; }
+.c-slate  { --c:#475569; --t:#f8fafc; --tt:#f1f5f9; --d:#334155; }
+
+/* tiêu đề slide */
+.head h1 { margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -.5px; line-height: 1.15; }
+.head .sub { margin-top: 6px; font-size: 19px; color: var(--muted); }
+.underline::after { content: ""; display: block; width: 92px; height: 5px; border-radius: 3px; background: #2563eb; margin-top: 12px; }
+
+.card { background: #fff; border: 2px solid var(--c, var(--line)); border-radius: 16px; padding: 18px 22px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, .06); }
+.card.tint { background: var(--t); }
+.label { font-size: 15px; font-weight: 800; letter-spacing: 2.6px; text-transform: uppercase; color: var(--d, var(--muted)); }
+.pill { display: inline-block; border: 2px solid var(--c); background: var(--t); color: var(--d); border-radius: 8px;
+  padding: 2px 12px; font-size: 14px; font-weight: 800; letter-spacing: 1.5px; }
+.chip { display: inline-block; background: var(--tt); color: var(--d); border-radius: 999px; padding: 3px 12px; font-size: 14px; font-weight: 600; }
+.num { flex: none; width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--c); background: var(--tt);
+  color: var(--d); font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.ico { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--c); background: var(--tt);
+  color: var(--d); display: flex; align-items: center; justify-content: center; }
+.ico svg { width: 23px; height: 23px; }
+.ico.sm { width: 36px; height: 36px; } .ico.sm svg { width: 18px; height: 18px; }
+.ico.lg { width: 56px; height: 56px; } .ico.lg svg { width: 28px; height: 28px; }
+.note { display: flex; align-items: center; gap: 14px; border: 2px solid #cbd5e1; background: var(--soft); border-radius: 14px;
+  padding: 12px 20px; font-size: 16px; color: var(--text); }
+.row { display: flex; gap: 22px; } .col { display: flex; flex-direction: column; gap: 18px; }
+.grow { flex: 1; min-width: 0; } .muted { color: var(--muted); }
+.arrow { flex: none; color: #475569; display: flex; align-items: center; justify-content: center; }
+.arrow svg { width: 34px; height: 20px; }
+.arrow.down svg { transform: rotate(90deg); }

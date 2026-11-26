@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 4 - Dữ liệu</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .main { margin-top: 26px; display: flex; gap: 40px; }
+  .left { width: 860px; display: flex; flex-direction: column; }
+  .right { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .lh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .lh .label { color: #64748b; }
+  .legend { display: flex; gap: 20px; font-size: 14.5px; color: var(--text); }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
+  .tl { position: relative; height: 54px; }
+  .tl .ln { position: absolute; left: 86px; right: 86px; top: 36px; height: 3px; background: #cbd5e1; }
+  .tl .pt { position: absolute; top: 0; width: 160px; text-align: center; font-size: 15px; font-weight: 800; }
+  .tl .pt::after { content: ""; display: block; margin: 6px auto 0; width: 18px; height: 18px; border-radius: 50%; background: var(--c); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--c); }
+  .papers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .paper { text-align: center; padding: 16px 10px; }
+  .paper .n { font-size: 22px; font-weight: 800; color: var(--d); }
+  .paper .a { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+  .paper .d { font-size: 14px; color: var(--text); line-height: 1.45; margin: 12px 0; min-height: 62px; }
+  .paper .v { border-top: 1.6px solid var(--line); padding-top: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+  .paper .p { font-size: 26px; font-weight: 800; margin-top: 4px; } .paper .p small { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .stats { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 14px 0; }
+  .stats div { text-align: center; border-right: 1.6px solid var(--line); }
+  .stats div:last-child { border: 0; }
+  .stats b { display: block; font-size: 34px; font-weight: 800; }
+  .stats span { font-size: 15px; color: var(--muted); }
+  .why { margin-top: 18px; display: flex; gap: 16px; align-items: flex-start; }
+  .why h3 { font-size: 18px; color: #15803d; } .why p { font-size: 16px; margin-top: 4px; }
+  .right > .label { color: #64748b; margin-bottom: 10px; }
+  .meta { padding: 18px 22px; }
+  .meta .ex { font-size: 16px; font-weight: 700; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+  .sec { padding-top: 12px; }
+  .sec .label { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .sec .label .ico { width: 26px; height: 26px; } .sec .label .ico svg { width: 14px; height: 14px; }
+  .kv { display: grid; grid-template-columns: 96px 1fr; row-gap: 3px; font-size: 15px; color: var(--ink); }
+  .kv .k { font-family: Consolas, monospace; color: var(--muted); }
+  .txt { background: var(--soft); border-radius: 10px; padding: 10px 14px; font-size: 14.5px; font-style: italic; color: var(--text); line-height: 1.5; }
+  .tmpl { display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 46px; font-family: Consolas, monospace; font-size: 14.5px; color: var(--muted); }
+  .tmpl .arrow { margin-right: auto; margin-left: 60px; }
+  .cite h3 { font-size: 17px; color: #1d4ed8; display: flex; align-items: center; gap: 10px; }
+  .cite p { font-size: 15.5px; margin-top: 8px; color: var(--ink); }
+</style></head>
+<body>
+  <div class="head"><h1>Bộ dữ liệu sử dụng</h1><div class="sub">5 bài báo arXiv về object detection; mỗi đoạn mang metadata để trích dẫn</div></div>
+  <div class="main">
+    <div class="left">
+      <div class="lh"><span class="label">Kho tài liệu</span>
+        <div class="legend"><span><i style="background:#2563eb"></i>Transformer (DETR)</span><span><i style="background:#ea580c"></i>CNN (YOLO)</span></div></div>
+      <div class="tl"><div class="ln"></div>
+        <div class="pt c-blue" style="left:0">2020</div><div class="pt c-orange" style="left:174px">2022</div>
+        <div class="pt c-blue" style="left:348px">2023</div><div class="pt c-orange" style="left:522px">2024</div>
+        <div class="pt c-orange" style="left:696px">2024</div></div>
+      <div class="papers" style="margin-top:10px">
+        <div class="card paper c-blue"><div class="n">DETR</div><div class="a">Carion et al.</div><div class="d">Transformer + khớp Hungarian, không cần NMS</div><div class="v">ECCV 2020</div><div class="p">26 <small>trang</small></div></div>
+        <div class="card paper c-orange"><div class="n">YOLOv7</div><div class="a">C.-Y. Wang et al.</div><div class="d">“Bag-of-freebies” tăng độ chính xác khi huấn luyện</div><div class="v">CVPR 2023</div><div class="p">15 <small>trang</small></div></div>
+        <div class="card paper c-blue"><div class="n">RT-DETR</div><div class="a">Zhao et al.</div><div class="d">DETR chạy thời gian thực, thắng YOLO</div><div class="v">CVPR 2024</div><div class="p">14 <small>trang</small></div></div>
+        <div class="card paper c-orange"><div class="n">YOLOv9</div><div class="a">C.-Y. Wang et al.</div><div class="d">PGI + GELAN, giảm mất mát thông tin</div><div class="v">ECCV 2024</div><div class="p">18 <small>trang</small></div></div>
+        <div class="card paper c-orange"><div class="n">YOLOv10</div><div class="a">A. Wang et al.</div><div class="d">YOLO end-to-end, bỏ NMS bằng gán nhãn kép</div><div class="v">NeurIPS 2024</div><div class="p">21 <small>trang</small></div></div>
+      </div>
+      <div class="card stats c-slate" style="border-color:#cbd5e1">
+        <div><b>5</b><span>bài báo arXiv</span></div><div><b>94</b><span>trang PDF</span></div>
+        <div><b>2020–24</b><span>giai đoạn xuất bản</span></div><div><b>2</b><span>hướng tiếp cận</span></div>
+      </div>
+      <div class="card tint c-green why"><span class="ico c-green" data-i="bulb"></span>
+        <div><h3>Vì sao chọn bộ tài liệu này?</h3><p>Cùng bài toán object detection nhưng khác hướng tiếp cận → nhiều câu hỏi
+          so sánh và tổng hợp cần từ 2 nguồn trở lên.</p></div></div>
+    </div>
+
+    <div class="right">
+      <div class="label">Mỗi đoạn (chunk) mang theo metadata</div>
+      <div class="card meta c-slate" style="border-color:#94a3b8">
+        <div class="ex">Ví dụ: chunk_id = 191 · strategy = semantic</div>
+        <div class="sec c-cyan"><div class="label"><span class="ico c-cyan" data-i="target"></span>Vị trí trong tài liệu</div>
+          <div class="kv"><span class="k">source</span><span>2304.08069v3.pdf</span><span class="k">page</span><span>13 → 13</span>
+            <span class="k">section</span><span>4. Visualization of Predictions with Different…</span></div></div>
+        <div class="sec c-violet"><div class="label"><span class="ico c-violet" data-i="file"></span>Thông tin bài báo</div>
+          <div class="kv"><span class="k">title</span><span>DETRs Beat YOLOs on Real-time Object Detection</span>
+            <span class="k">authors</span><span>Yian Zhao, Wenyu Lv, … · 2023 · CVPR 2024</span>
+            <span class="k">doi_url</span><span style="color:#2563eb">arxiv.org/abs/2304.08069</span></div></div>
+        <div class="sec c-slate"><div class="label"><span class="ico c-slate" data-i="quote"></span>Nội dung (text)</div>
+          <div class="txt">“RT-DETR utilizes bipartite matching to predict the one-to-one object set, eliminating the need for
+            suppressing overlapping boxes. Instead, it directly filters out low-confidence boxes with a score threshold…”</div></div>
+      </div>
+      <div class="tmpl"><span class="arrow down"></span>{short_ref}, {section}, trang {pages}</div>
+      <div class="card tint c-blue cite">
+        <h3><span class="ico sm c-blue" data-i="link"></span>Trích dẫn hiển thị trong câu trả lời</h3>
+        <p>[RT-DETR, Zhao et al., 2023, 4. Visualization of Predictions with Different Post-processing Thresholds, trang 13]</p>
+      </div>
+    </div>
+  </div>
+<script src="icons.js"></script>
+</body></html>

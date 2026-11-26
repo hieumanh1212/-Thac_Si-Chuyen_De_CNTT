@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Slide 5 - Kiến trúc</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .lane { margin-top: 24px; border: 2px solid var(--c); background: var(--t); border-radius: 20px; padding: 18px 22px 22px; }
+  .lane + .lane { margin-top: 20px; }
+  .lh { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .lh .label { font-size: 17px; }
+  .lh span:last-child { font-size: 16px; color: var(--muted); }
+  .steps { display: flex; align-items: stretch; gap: 6px; }
+  .step { flex: 1; min-width: 0; background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; }
+  .step.hl { border-color: var(--c); }
+  .st { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .st h3 { font-size: 18px; }
+  .step p { font-size: 15px; line-height: 1.45; }
+  .step .chip { margin-top: 8px; font-size: 13.5px; }
+  .pair { flex: 1.15; display: flex; flex-direction: column; gap: 10px; }
+  .pair .step { flex: 1; }
+  .arrow svg { width: 26px; }
+  .tech { margin-top: 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tech .label { color: #64748b; margin-right: 6px; }
+  .tp { display: inline-flex; align-items: center; gap: 8px; border: 2px solid #e2e8f0; border-radius: 999px; padding: 5px 14px 5px 6px; font-size: 15px; color: var(--text); }
+  .tp .ico { width: 28px; height: 28px; } .tp .ico svg { width: 15px; height: 15px; }
+</style></head>
+<body>
+  <div class="head"><h1>Kiến trúc hệ thống</h1><div class="sub">Hai giai đoạn: dựng chỉ mục một lần khi tải tài liệu, trả lời mỗi lần người dùng hỏi</div></div>
+
+  <div class="lane c-teal">
+    <div class="lh"><span class="label">① Giai đoạn chuẩn bị</span><span>chạy 1 lần khi tải tài liệu lên (dựng index)</span></div>
+    <div class="steps">
+      <div class="step"><div class="st"><span class="ico sm c-slate" data-i="file"></span><h3>PDF</h3></div>
+        <p>5 bài báo, 94 trang + metadata (tác giả, năm, DOI)</p></div>
+      <span class="arrow"></span>
+      <div class="step"><div class="st"><span class="ico sm c-teal" data-i="sparkle"></span><h3>Đọc &amp; làm sạch</h3></div>
+        <p>Đọc từng trang, bỏ header/footer, nối từ ngắt dòng, cắt References, nhận diện mục</p><span class="chip c-teal">PyMuPDF</span></div>
+      <span class="arrow"></span>
+      <div class="step"><div class="st"><span class="ico sm c-amber" data-i="scissors"></span><h3>Chunking</h3></div>
+        <p>3 chiến lược: Fixed · Recursive · Semantic</p><span class="chip c-amber">369 / 435 / 340 đoạn</span></div>
+      <span class="arrow"></span>
+      <div class="pair">
+        <div class="step hl"><div class="st"><span class="ico sm c-teal" data-i="hash"></span><h3>Chỉ mục BM25</h3></div>
+          <p>Tách từ, bỏ stopword · k1 = 1.5, b = 0.75</p></div>
+        <div class="step hl"><div class="st"><span class="ico sm c-teal" data-i="layers"></span><h3>Chỉ mục FAISS</h3></div>
+          <p>Vector 768 chiều, cosine · <span class="chip c-teal" style="margin:0">multilingual-e5-base</span></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lane c-indigo">
+    <div class="lh"><span class="label">② Giai đoạn trả lời</span><span>mỗi lần người dùng đặt câu hỏi, dùng 2 chỉ mục ở giai đoạn ①</span></div>
+    <div class="steps">
+      <div class="step"><div class="st"><span class="ico sm c-blue" data-i="help"></span><h3>Câu hỏi</h3></div>
+        <p>Tiếng Việt, có thể giới hạn phạm vi tài liệu</p></div>
+      <span class="arrow"></span>
+      <div class="step"><div class="st"><span class="ico sm c-orange" data-i="search"></span><h3>Tìm song song</h3></div>
+        <p>BM25 lấy Top-8<br>FAISS lấy Top-8</p></div>
+      <span class="arrow"></span>
+      <div class="step"><div class="st"><span class="ico sm c-indigo" data-i="merge"></span><h3>Gộp bằng RRF</h3></div>
+        <p>Σ 1/(60 + hạng)<br>→ chọn Top-5 đoạn</p></div>
+      <span class="arrow"></span>
+      <div class="step hl"><div class="st"><span class="ico sm c-indigo" data-i="bot"></span><h3>LLM trả lời</h3></div>
+        <p>Chỉ dựa trên 5 đoạn, ghi nguồn dạng [1], [2]…</p><span class="chip c-indigo">Gemini 3 Flash</span></div>
+      <span class="arrow"></span>
+      <div class="step"><div class="st"><span class="ico sm c-green" data-i="quote"></span><h3>Gắn trích dẫn</h3></div>
+        <p>Code đổi [n] thành “tên bài, mục, trang”</p></div>
+    </div>
+  </div>
+
+  <div class="tech"><span class="label">Công nghệ</span>
+    <span class="tp"><span class="ico c-cyan" data-i="monitor"></span>React + Vite (giao diện)</span>
+    <span class="tp"><span class="ico c-green" data-i="bolt"></span>FastAPI (backend)</span>
+    <span class="tp"><span class="ico c-slate" data-i="file"></span>PyMuPDF</span>
+    <span class="tp"><span class="ico c-teal" data-i="layers"></span>FAISS</span>
+    <span class="tp"><span class="ico c-teal" data-i="hash"></span>BM25</span>
+    <span class="tp"><span class="ico c-amber" data-i="sparkle"></span>multilingual-e5-base</span>
+    <span class="tp"><span class="ico c-indigo" data-i="bot"></span>Gemini API</span>
+  </div>
+<script src="icons.js"></script>
+</body></html>
